@@ -1,4 +1,4 @@
-package br.edu.utfpr.ironquest.shared.config;
+package br.edu.utfpr.ironquest.shared.openapi;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -6,6 +6,7 @@ import org.springframework.context.annotation.Configuration;
 import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.info.Info;
 
+/** Metadados do documento OpenAPI. Guia e arquivos exportados: pasta swagger/ na raiz do projeto. */
 @Configuration
 public class OpenApiConfig {
 

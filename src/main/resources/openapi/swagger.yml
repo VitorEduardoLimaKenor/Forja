@@ -1,0 +1,11 @@
+# Arquivo de configuração escrito no projeto; não é o contrato OpenAPI gerado.
+# Consulte swagger/README.md para o roteiro de apresentação e a exportação.
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+  # Facilita a leitura e a comparação dos arquivos exportados.
+  writer-with-default-pretty-printer: true
+  writer-with-order-by-keys: true

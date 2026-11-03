@@ -1,6 +1,9 @@
 spring:
   application:
     name: ironquest-api
+  config:
+    # Configuração do Swagger/OpenAPI separada das configurações da API e do banco.
+    import: classpath:openapi/swagger.yml
   datasource:
     # Ajuste via variáveis de ambiente ou edite os valores padrão para o seu MySQL local.
     url: ${DB_URL:jdbc:mysql://localhost:3306/ironquest?createDatabaseIfNotExist=true&connectionTimeZone=UTC}
@@ -30,11 +33,6 @@ spring:
 
 server:
   port: ${PORT:8080}
-
-springdoc:
-  swagger-ui:
-    path: /swagger-ui.html
-    operations-sorter: method
 
 ironquest:
   cors:

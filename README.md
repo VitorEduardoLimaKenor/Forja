@@ -88,9 +88,10 @@ A API é um **monólito modular**: um único deploy, dividido em módulos de dom
 
 ```
 br.edu.utfpr.ironquest
-├── shared        EntidadeBase, exceções, tratador de erros, eventos, CORS, OpenAPI, relógio, BCrypt
+├── shared        EntidadeBase, exceções, tratador de erros, eventos, CORS, relógio, BCrypt
 │   ├── event         RecursoCriadoEvent, RecursoCriadoListener
 │   ├── exception     IronQuestException e subclasses (404, 409, 422, 400)
+│   ├── openapi       OpenApiConfig (configuração da documentação)
 │   └── web           TratadorGlobalExcecoes, Erro, ReferenciaResponse
 ├── usuario       Usuario, Papel, UsuarioInativoException
 ├── personagem    Personagem, Atributo, objetivos pessoais
@@ -326,6 +327,21 @@ mvnw.cmd spring-boot:run      # Windows
 - API: `http://localhost:8080/api`
 - Swagger UI: `http://localhost:8080/swagger-ui.html`
 - OpenAPI JSON: `http://localhost:8080/v3/api-docs`
+- OpenAPI YAML: `http://localhost:8080/v3/api-docs.yaml`
+
+### 5. Swagger/OpenAPI: arquivos e apresentação
+
+O material da documentação está separado na pasta [swagger/](swagger/README.md), com um roteiro de apresentação e uma tabela que distingue configurações escritas no projeto dos contratos gerados automaticamente.
+
+- Configuração Java: `src/main/java/br/edu/utfpr/ironquest/shared/openapi/OpenApiConfig.java`.
+- Configuração do springdoc: `src/main/resources/openapi/swagger.yml`, importada por `application.yml`.
+- Contratos exportados: `swagger/gerado/openapi.json` e `swagger/gerado/openapi.yaml`.
+
+Com a API em execução, atualize os arquivos gerados:
+
+```bash
+bash swagger/exportar.sh
+```
 
 ## Endpoints
 

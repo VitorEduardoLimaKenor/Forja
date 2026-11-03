@@ -1,0 +1,2665 @@
+{
+  "openapi" : "3.1.0",
+  "info" : {
+    "description" : "RPG de progressão física baseado em treinos reais. Checkpoint 2: funcionalidades (validação, eventos, filtros e paginação).",
+    "title" : "IronQuest API",
+    "version" : "0.2.0"
+  },
+  "servers" : [ {
+    "url" : "http://localhost:8080",
+    "description" : "Generated server url"
+  } ],
+  "tags" : [ {
+    "description" : "Personagem RPG e objetivos pessoais do jogador",
+    "name" : "Personagens"
+  }, {
+    "description" : "Missões, conquistas obtidas e histórico de progressão do personagem",
+    "name" : "Jornada"
+  }, {
+    "description" : "Recompensas e conquistas disponíveis no jogo",
+    "name" : "Catálogo de progressão"
+  }, {
+    "description" : "Cadastro de usuários e papéis (RBAC)",
+    "name" : "Usuários"
+  }, {
+    "description" : "Registro e pesquisa de sessões, séries e recordes pessoais",
+    "name" : "Sessões de treino"
+  }, {
+    "description" : "Grupos musculares e exercícios",
+    "name" : "Catálogo de treino"
+  }, {
+    "description" : "Fichas de treino do jogador",
+    "name" : "Planos de treino"
+  } ],
+  "paths" : {
+    "/api/conquistas" : {
+      "get" : {
+        "operationId" : "listarConquistas",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/ConquistaResponse"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "Catálogo de progressão" ]
+      },
+      "post" : {
+        "operationId" : "criarConquista",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/ConquistaRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ConquistaResponse"
+                }
+              }
+            },
+            "description" : "Created"
+          }
+        },
+        "tags" : [ "Catálogo de progressão" ]
+      }
+    },
+    "/api/conquistas/{id}" : {
+      "delete" : {
+        "operationId" : "excluirConquista",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "tags" : [ "Catálogo de progressão" ]
+      },
+      "get" : {
+        "operationId" : "buscarConquista",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ConquistaResponse"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "Catálogo de progressão" ]
+      },
+      "put" : {
+        "operationId" : "atualizarConquista",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/ConquistaRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ConquistaResponse"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "Catálogo de progressão" ]
+      }
+    },
+    "/api/exercicios" : {
+      "get" : {
+        "operationId" : "listarExercicios",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "grupoMuscularId",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }, {
+          "in" : "query",
+          "name" : "ativo",
+          "required" : false,
+          "schema" : {
+            "type" : "boolean"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/ExercicioResponse"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "summary" : "Lista exercícios; filtros opcionais por grupo muscular e ativo",
+        "tags" : [ "Catálogo de treino" ]
+      },
+      "post" : {
+        "operationId" : "criarExercicio",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/ExercicioRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ExercicioResponse"
+                }
+              }
+            },
+            "description" : "Created"
+          }
+        },
+        "tags" : [ "Catálogo de treino" ]
+      }
+    },
+    "/api/exercicios/{id}" : {
+      "delete" : {
+        "operationId" : "excluirExercicio",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "summary" : "Exclui exercício sem histórico; com histórico, responde 409 (desative-o)",
+        "tags" : [ "Catálogo de treino" ]
+      },
+      "get" : {
+        "operationId" : "buscarExercicio",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ExercicioResponse"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "Catálogo de treino" ]
+      },
+      "put" : {
+        "operationId" : "atualizarExercicio",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/ExercicioRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ExercicioResponse"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "Catálogo de treino" ]
+      }
+    },
+    "/api/exercicios/{id}/ativo" : {
+      "put" : {
+        "operationId" : "atualizarAtivoExercicio",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "type" : "boolean"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "summary" : "Ativa ou desativa o exercício (atualização parcial; corpo: true ou false)",
+        "tags" : [ "Catálogo de treino" ]
+      }
+    },
+    "/api/grupos-musculares" : {
+      "get" : {
+        "operationId" : "listarGrupos",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/GrupoMuscularResponse"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "Catálogo de treino" ]
+      },
+      "post" : {
+        "operationId" : "criarGrupo",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/GrupoMuscularRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/GrupoMuscularResponse"
+                }
+              }
+            },
+            "description" : "Created"
+          }
+        },
+        "tags" : [ "Catálogo de treino" ]
+      }
+    },
+    "/api/grupos-musculares/{id}" : {
+      "delete" : {
+        "operationId" : "excluirGrupo",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "summary" : "Exclui grupo muscular sem exercícios vinculados",
+        "tags" : [ "Catálogo de treino" ]
+      },
+      "get" : {
+        "operationId" : "buscarGrupo",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/GrupoMuscularResponse"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "Catálogo de treino" ]
+      },
+      "put" : {
+        "operationId" : "atualizarGrupo",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/GrupoMuscularRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/GrupoMuscularResponse"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "Catálogo de treino" ]
+      }
+    },
+    "/api/papeis" : {
+      "get" : {
+        "operationId" : "listarPapeis",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/PapelResponse"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "summary" : "Lista papéis disponíveis",
+        "tags" : [ "Usuários" ]
+      }
+    },
+    "/api/personagens/{id}" : {
+      "get" : {
+        "operationId" : "buscar_2",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PersonagemResponse"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "Personagens" ]
+      },
+      "put" : {
+        "operationId" : "atualizar_2",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/PersonagemRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PersonagemResponse"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "summary" : "Atualiza nome e objetivos pessoais do personagem",
+        "tags" : [ "Personagens" ]
+      }
+    },
+    "/api/personagens/{personagemId}/conquistas" : {
+      "get" : {
+        "operationId" : "listarConquistas_1",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "personagemId",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/ConquistaObtidaResponse"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "Jornada" ]
+      }
+    },
+    "/api/personagens/{personagemId}/eventos" : {
+      "get" : {
+        "operationId" : "listarEventos",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "personagemId",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/EventoProgressaoResponse"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "summary" : "Histórico de eventos de progressão, mais recentes primeiro",
+        "tags" : [ "Jornada" ]
+      }
+    },
+    "/api/personagens/{personagemId}/missoes" : {
+      "get" : {
+        "operationId" : "listarMissoes",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "personagemId",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }, {
+          "in" : "query",
+          "name" : "status",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "enum" : [ "ATIVA", "CONCLUIDA", "FALHADA", "EXPIRADA" ]
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/MissaoResponse"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "summary" : "Missões do personagem, com filtro opcional por status",
+        "tags" : [ "Jornada" ]
+      }
+    },
+    "/api/planos-treino/{id}" : {
+      "delete" : {
+        "operationId" : "excluir_1",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "summary" : "Exclui plano; sessões antigas ficam sem plano vinculado",
+        "tags" : [ "Planos de treino" ]
+      },
+      "get" : {
+        "operationId" : "buscar_1",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PlanoTreinoResponse"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "Planos de treino" ]
+      },
+      "put" : {
+        "operationId" : "atualizar_1",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/PlanoTreinoRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PlanoTreinoResponse"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "summary" : "Atualiza plano; a lista de itens substitui a anterior",
+        "tags" : [ "Planos de treino" ]
+      }
+    },
+    "/api/planos-treino/{id}/ativo" : {
+      "put" : {
+        "operationId" : "atualizarAtivo_1",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "type" : "boolean"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "summary" : "Ativa ou desativa o plano (atualização parcial; corpo: true ou false)",
+        "tags" : [ "Planos de treino" ]
+      }
+    },
+    "/api/recompensas" : {
+      "get" : {
+        "operationId" : "listarRecompensas",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/RecompensaResponse"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "Catálogo de progressão" ]
+      },
+      "post" : {
+        "operationId" : "criarRecompensa",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/RecompensaRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/RecompensaResponse"
+                }
+              }
+            },
+            "description" : "Created"
+          }
+        },
+        "tags" : [ "Catálogo de progressão" ]
+      }
+    },
+    "/api/recompensas/{id}" : {
+      "delete" : {
+        "operationId" : "excluirRecompensa",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "tags" : [ "Catálogo de progressão" ]
+      },
+      "get" : {
+        "operationId" : "buscarRecompensa",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/RecompensaResponse"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "Catálogo de progressão" ]
+      },
+      "put" : {
+        "operationId" : "atualizarRecompensa",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/RecompensaRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/RecompensaResponse"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "Catálogo de progressão" ]
+      }
+    },
+    "/api/sessoes-treino" : {
+      "get" : {
+        "operationId" : "pesquisar",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "usuarioId",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }, {
+          "in" : "query",
+          "name" : "status",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "enum" : [ "EM_ANDAMENTO", "FINALIZADA", "CANCELADA" ]
+          }
+        }, {
+          "in" : "query",
+          "name" : "planoTreinoId",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }, {
+          "in" : "query",
+          "name" : "exercicioId",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }, {
+          "in" : "query",
+          "name" : "dataTreinoDe",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "format" : "date"
+          }
+        }, {
+          "in" : "query",
+          "name" : "dataTreinoAte",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "format" : "date"
+          }
+        }, {
+          "in" : "query",
+          "name" : "observacoes",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "maxLength" : 100,
+            "minLength" : 0
+          }
+        }, {
+          "description" : "Zero-based page index (0..N)",
+          "in" : "query",
+          "name" : "page",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "default" : 0,
+            "minimum" : 0
+          }
+        }, {
+          "description" : "The size of the page to be returned",
+          "in" : "query",
+          "name" : "size",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "default" : 10,
+            "minimum" : 1
+          }
+        }, {
+          "description" : "Sorting criteria in the format: property,(asc|desc). Default sort order is ascending. Multiple sort criteria are supported.",
+          "in" : "query",
+          "name" : "sort",
+          "required" : false,
+          "schema" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PagedModelSessaoTreinoResumoResponse"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "summary" : "Pesquisa sessões com filtros e paginação (page, size, sort)",
+        "tags" : [ "Sessões de treino" ]
+      }
+    },
+    "/api/sessoes-treino/{id}" : {
+      "delete" : {
+        "operationId" : "excluir_2",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "summary" : "Exclui sessão em andamento ou cancelada (finalizada responde 422)",
+        "tags" : [ "Sessões de treino" ]
+      },
+      "get" : {
+        "operationId" : "buscar_3",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/SessaoTreinoResponse"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "Sessões de treino" ]
+      }
+    },
+    "/api/sessoes-treino/{id}/cancelar" : {
+      "post" : {
+        "operationId" : "cancelar",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/SessaoTreinoResponse"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "Sessões de treino" ]
+      }
+    },
+    "/api/sessoes-treino/{id}/finalizar" : {
+      "post" : {
+        "operationId" : "finalizar",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/FinalizarSessaoRequest"
+              }
+            }
+          }
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/FinalizacaoSessaoResponse"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "summary" : "Finaliza sessão e atualiza recordes (idempotente em reenvios)",
+        "tags" : [ "Sessões de treino" ]
+      }
+    },
+    "/api/sessoes-treino/{id}/series" : {
+      "post" : {
+        "operationId" : "adicionarSerie",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/SerieRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/SerieResponse"
+                }
+              }
+            },
+            "description" : "Created"
+          }
+        },
+        "summary" : "Registra série; a API calcula volume e 1RM estimado (Epley)",
+        "tags" : [ "Sessões de treino" ]
+      }
+    },
+    "/api/sessoes-treino/{id}/series/{serieId}" : {
+      "delete" : {
+        "operationId" : "removerSerie",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }, {
+          "in" : "path",
+          "name" : "serieId",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "tags" : [ "Sessões de treino" ]
+      },
+      "get" : {
+        "operationId" : "buscarSerie",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }, {
+          "in" : "path",
+          "name" : "serieId",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/SerieResponse"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "Sessões de treino" ]
+      },
+      "put" : {
+        "operationId" : "atualizarSerie",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }, {
+          "in" : "path",
+          "name" : "serieId",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/SerieRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/SerieResponse"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "summary" : "Corrige série da sessão em andamento e recalcula volume e 1RM",
+        "tags" : [ "Sessões de treino" ]
+      }
+    },
+    "/api/usuarios" : {
+      "get" : {
+        "operationId" : "listar",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "ativo",
+          "required" : false,
+          "schema" : {
+            "type" : "boolean"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/UsuarioResponse"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "summary" : "Lista usuários; filtro opcional por ativo",
+        "tags" : [ "Usuários" ]
+      },
+      "post" : {
+        "operationId" : "criar",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/CriarUsuarioRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/UsuarioResponse"
+                }
+              }
+            },
+            "description" : "Created"
+          }
+        },
+        "summary" : "Cadastra usuário (senha armazenada com BCrypt)",
+        "tags" : [ "Usuários" ]
+      }
+    },
+    "/api/usuarios/{id}" : {
+      "delete" : {
+        "operationId" : "excluir",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "summary" : "Exclui a conta e todo o histórico do usuário",
+        "tags" : [ "Usuários" ]
+      },
+      "get" : {
+        "operationId" : "buscar",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/UsuarioResponse"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "Usuários" ]
+      },
+      "put" : {
+        "operationId" : "atualizar",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/AtualizarUsuarioRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/UsuarioResponse"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "Usuários" ]
+      }
+    },
+    "/api/usuarios/{id}/ativo" : {
+      "put" : {
+        "operationId" : "atualizarAtivo",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "type" : "boolean"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "summary" : "Ativa ou desativa o usuário (atualização parcial; corpo: true ou false)",
+        "tags" : [ "Usuários" ]
+      }
+    },
+    "/api/usuarios/{usuarioId}/personagem" : {
+      "get" : {
+        "operationId" : "buscarPorUsuario",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "usuarioId",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PersonagemResponse"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "Personagens" ]
+      },
+      "post" : {
+        "operationId" : "criar_2",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "usuarioId",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/PersonagemRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PersonagemResponse"
+                }
+              }
+            },
+            "description" : "Created"
+          }
+        },
+        "summary" : "Cria o personagem do usuário (um por usuário) com atributos iniciais",
+        "tags" : [ "Personagens" ]
+      }
+    },
+    "/api/usuarios/{usuarioId}/planos-treino" : {
+      "get" : {
+        "operationId" : "listar_1",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "usuarioId",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/PlanoTreinoResponse"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "Planos de treino" ]
+      },
+      "post" : {
+        "operationId" : "criar_1",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "usuarioId",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/PlanoTreinoRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PlanoTreinoResponse"
+                }
+              }
+            },
+            "description" : "Created"
+          }
+        },
+        "summary" : "Cria plano de treino; itens seguem a ordem da lista",
+        "tags" : [ "Planos de treino" ]
+      }
+    },
+    "/api/usuarios/{usuarioId}/recordes" : {
+      "get" : {
+        "operationId" : "listarRecordes",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "usuarioId",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }, {
+          "in" : "query",
+          "name" : "exercicioId",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/RecordePessoalResponse"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "summary" : "Recordes pessoais do usuário, com filtro opcional por exercício",
+        "tags" : [ "Sessões de treino" ]
+      }
+    },
+    "/api/usuarios/{usuarioId}/sessoes-treino" : {
+      "get" : {
+        "operationId" : "pesquisarDoUsuario",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "usuarioId",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }, {
+          "in" : "query",
+          "name" : "usuarioId",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }, {
+          "in" : "query",
+          "name" : "status",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "enum" : [ "EM_ANDAMENTO", "FINALIZADA", "CANCELADA" ]
+          }
+        }, {
+          "in" : "query",
+          "name" : "planoTreinoId",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }, {
+          "in" : "query",
+          "name" : "exercicioId",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }, {
+          "in" : "query",
+          "name" : "dataTreinoDe",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "format" : "date"
+          }
+        }, {
+          "in" : "query",
+          "name" : "dataTreinoAte",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "format" : "date"
+          }
+        }, {
+          "in" : "query",
+          "name" : "observacoes",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "maxLength" : 100,
+            "minLength" : 0
+          }
+        }, {
+          "description" : "Zero-based page index (0..N)",
+          "in" : "query",
+          "name" : "page",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "default" : 0,
+            "minimum" : 0
+          }
+        }, {
+          "description" : "The size of the page to be returned",
+          "in" : "query",
+          "name" : "size",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "default" : 10,
+            "minimum" : 1
+          }
+        }, {
+          "description" : "Sorting criteria in the format: property,(asc|desc). Default sort order is ascending. Multiple sort criteria are supported.",
+          "in" : "query",
+          "name" : "sort",
+          "required" : false,
+          "schema" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PagedModelSessaoTreinoResumoResponse"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "summary" : "Histórico de sessões do usuário, com os mesmos filtros e paginação",
+        "tags" : [ "Sessões de treino" ]
+      },
+      "post" : {
+        "operationId" : "iniciar",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "usuarioId",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/IniciarSessaoRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/SessaoTreinoResponse"
+                }
+              }
+            },
+            "description" : "Created"
+          }
+        },
+        "summary" : "Inicia sessão de treino (uma em andamento por usuário ativo)",
+        "tags" : [ "Sessões de treino" ]
+      }
+    }
+  },
+  "components" : {
+    "schemas" : {
+      "AtributoResponse" : {
+        "type" : "object",
+        "properties" : {
+          "experiencia" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "nivel" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "tipo" : {
+            "type" : "string",
+            "enum" : [ "FORCA", "RESISTENCIA", "VIGOR", "DISCIPLINA" ]
+          }
+        }
+      },
+      "AtualizarUsuarioRequest" : {
+        "type" : "object",
+        "properties" : {
+          "email" : {
+            "type" : "string",
+            "format" : "email",
+            "maxLength" : 150,
+            "minLength" : 0
+          },
+          "nome" : {
+            "type" : "string",
+            "maxLength" : 100,
+            "minLength" : 0
+          }
+        },
+        "required" : [ "email", "nome" ]
+      },
+      "ConquistaObtidaResponse" : {
+        "type" : "object",
+        "properties" : {
+          "codigo" : {
+            "type" : "string"
+          },
+          "conquistaId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "nome" : {
+            "type" : "string"
+          },
+          "obtidaEm" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        }
+      },
+      "ConquistaRequest" : {
+        "type" : "object",
+        "properties" : {
+          "codigo" : {
+            "type" : "string",
+            "maxLength" : 50,
+            "minLength" : 0,
+            "pattern" : "[A-Z0-9_]+"
+          },
+          "descricao" : {
+            "type" : "string",
+            "maxLength" : 255,
+            "minLength" : 0
+          },
+          "nome" : {
+            "type" : "string",
+            "maxLength" : 100,
+            "minLength" : 0
+          },
+          "recompensaId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "regra" : {
+            "type" : "string",
+            "maxLength" : 255,
+            "minLength" : 0
+          }
+        },
+        "required" : [ "codigo", "descricao", "nome", "regra" ]
+      },
+      "ConquistaResponse" : {
+        "type" : "object",
+        "properties" : {
+          "codigo" : {
+            "type" : "string"
+          },
+          "descricao" : {
+            "type" : "string"
+          },
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "nome" : {
+            "type" : "string"
+          },
+          "recompensa" : {
+            "$ref" : "#/components/schemas/RecompensaResponse"
+          },
+          "regra" : {
+            "type" : "string"
+          }
+        }
+      },
+      "CriarUsuarioRequest" : {
+        "type" : "object",
+        "properties" : {
+          "email" : {
+            "type" : "string",
+            "format" : "email",
+            "maxLength" : 150,
+            "minLength" : 0
+          },
+          "nome" : {
+            "type" : "string",
+            "maxLength" : 100,
+            "minLength" : 0
+          },
+          "papeis" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string",
+              "enum" : [ "JOGADOR", "TREINADOR", "ADMINISTRADOR" ]
+            },
+            "uniqueItems" : true
+          },
+          "senha" : {
+            "type" : "string",
+            "maxLength" : 72,
+            "minLength" : 8
+          }
+        },
+        "required" : [ "email", "nome", "senha" ]
+      },
+      "EventoProgressaoResponse" : {
+        "type" : "object",
+        "properties" : {
+          "conquistaId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "descricao" : {
+            "type" : "string"
+          },
+          "experiencia" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "missaoId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "ocorridoEm" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "regra" : {
+            "type" : "string"
+          },
+          "sessaoTreinoId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "tipo" : {
+            "type" : "string",
+            "enum" : [ "EXPERIENCIA_GANHA", "NIVEL_ALCANCADO", "ATRIBUTO_EVOLUIDO", "CONQUISTA_OBTIDA", "MISSAO_CONCLUIDA", "RECORDE_PESSOAL" ]
+          }
+        }
+      },
+      "ExercicioRequest" : {
+        "type" : "object",
+        "properties" : {
+          "descricao" : {
+            "type" : "string",
+            "maxLength" : 500,
+            "minLength" : 0
+          },
+          "equipamento" : {
+            "type" : "string",
+            "enum" : [ "BARRA", "HALTER", "MAQUINA", "CABO", "PESO_CORPORAL", "KETTLEBELL", "OUTRO" ]
+          },
+          "grupoMuscularId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "nome" : {
+            "type" : "string",
+            "maxLength" : 100,
+            "minLength" : 0
+          },
+          "tipo" : {
+            "type" : "string",
+            "enum" : [ "COMPOSTO", "ISOLADO" ]
+          }
+        },
+        "required" : [ "equipamento", "grupoMuscularId", "nome", "tipo" ]
+      },
+      "ExercicioResponse" : {
+        "type" : "object",
+        "properties" : {
+          "ativo" : {
+            "type" : "boolean"
+          },
+          "descricao" : {
+            "type" : "string"
+          },
+          "equipamento" : {
+            "type" : "string",
+            "enum" : [ "BARRA", "HALTER", "MAQUINA", "CABO", "PESO_CORPORAL", "KETTLEBELL", "OUTRO" ]
+          },
+          "grupoMuscular" : {
+            "$ref" : "#/components/schemas/ReferenciaResponse"
+          },
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "nome" : {
+            "type" : "string"
+          },
+          "tipo" : {
+            "type" : "string",
+            "enum" : [ "COMPOSTO", "ISOLADO" ]
+          }
+        }
+      },
+      "FinalizacaoSessaoResponse" : {
+        "type" : "object",
+        "properties" : {
+          "jaEstavaFinalizada" : {
+            "type" : "boolean"
+          },
+          "novosRecordes" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/RecordePessoalResponse"
+            }
+          },
+          "sessao" : {
+            "$ref" : "#/components/schemas/SessaoTreinoResponse"
+          }
+        }
+      },
+      "FinalizarSessaoRequest" : {
+        "type" : "object",
+        "properties" : {
+          "finalizadaEm" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        }
+      },
+      "GrupoMuscularRequest" : {
+        "type" : "object",
+        "properties" : {
+          "descricao" : {
+            "type" : "string",
+            "maxLength" : 255,
+            "minLength" : 0
+          },
+          "nome" : {
+            "type" : "string",
+            "maxLength" : 50,
+            "minLength" : 0
+          }
+        },
+        "required" : [ "nome" ]
+      },
+      "GrupoMuscularResponse" : {
+        "type" : "object",
+        "properties" : {
+          "descricao" : {
+            "type" : "string"
+          },
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "nome" : {
+            "type" : "string"
+          }
+        }
+      },
+      "IniciarSessaoRequest" : {
+        "type" : "object",
+        "properties" : {
+          "iniciadaEm" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "observacoes" : {
+            "type" : "string",
+            "maxLength" : 500,
+            "minLength" : 0
+          },
+          "planoTreinoId" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }
+      },
+      "ItemPlanoTreinoRequest" : {
+        "type" : "object",
+        "properties" : {
+          "descansoSegundos" : {
+            "type" : "integer",
+            "format" : "int32",
+            "maximum" : 900,
+            "minimum" : 0
+          },
+          "exercicioId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "observacao" : {
+            "type" : "string",
+            "maxLength" : 255,
+            "minLength" : 0
+          },
+          "repeticoesAlvo" : {
+            "type" : "integer",
+            "format" : "int32",
+            "maximum" : 100,
+            "minimum" : 1
+          },
+          "seriesAlvo" : {
+            "type" : "integer",
+            "format" : "int32",
+            "maximum" : 20,
+            "minimum" : 1
+          }
+        },
+        "required" : [ "exercicioId", "repeticoesAlvo", "seriesAlvo" ]
+      },
+      "ItemPlanoTreinoResponse" : {
+        "type" : "object",
+        "properties" : {
+          "descansoSegundos" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "exercicio" : {
+            "$ref" : "#/components/schemas/ReferenciaResponse"
+          },
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "observacao" : {
+            "type" : "string"
+          },
+          "ordem" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "repeticoesAlvo" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "seriesAlvo" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "MissaoResponse" : {
+        "type" : "object",
+        "properties" : {
+          "concluidaEm" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "descricao" : {
+            "type" : "string"
+          },
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "iniciaEm" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "nomeChefe" : {
+            "type" : "string"
+          },
+          "objetivos" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/ObjetivoResponse"
+            }
+          },
+          "prazoEm" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "recompensa" : {
+            "$ref" : "#/components/schemas/ReferenciaResponse"
+          },
+          "status" : {
+            "type" : "string",
+            "enum" : [ "ATIVA", "CONCLUIDA", "FALHADA", "EXPIRADA" ]
+          },
+          "tipo" : {
+            "type" : "string",
+            "enum" : [ "SEMANAL", "DESAFIO", "CHEFE" ]
+          },
+          "titulo" : {
+            "type" : "string"
+          },
+          "vidaRestanteChefe" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "vidaTotalChefe" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "ObjetivoResponse" : {
+        "type" : "object",
+        "properties" : {
+          "concluido" : {
+            "type" : "boolean"
+          },
+          "descricao" : {
+            "type" : "string"
+          },
+          "exercicio" : {
+            "$ref" : "#/components/schemas/ReferenciaResponse"
+          },
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "metrica" : {
+            "type" : "string",
+            "enum" : [ "VOLUME_TOTAL", "SESSOES_CONCLUIDAS", "SERIES_CONCLUIDAS", "CARGA_MAXIMA", "UM_RM_ESTIMADO" ]
+          },
+          "valorAlvo" : {
+            "type" : "number"
+          },
+          "valorAtual" : {
+            "type" : "number"
+          }
+        }
+      },
+      "PageMetadata" : {
+        "type" : "object",
+        "properties" : {
+          "number" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "size" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "totalElements" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "totalPages" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }
+      },
+      "PagedModelSessaoTreinoResumoResponse" : {
+        "type" : "object",
+        "properties" : {
+          "content" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/SessaoTreinoResumoResponse"
+            }
+          },
+          "page" : {
+            "$ref" : "#/components/schemas/PageMetadata"
+          }
+        }
+      },
+      "PapelResponse" : {
+        "type" : "object",
+        "properties" : {
+          "descricao" : {
+            "type" : "string"
+          },
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "nome" : {
+            "type" : "string",
+            "enum" : [ "JOGADOR", "TREINADOR", "ADMINISTRADOR" ]
+          }
+        }
+      },
+      "PersonagemRequest" : {
+        "type" : "object",
+        "properties" : {
+          "frequenciaSemanalAlvo" : {
+            "type" : "integer",
+            "format" : "int32",
+            "maximum" : 7,
+            "minimum" : 1
+          },
+          "nome" : {
+            "type" : "string",
+            "maxLength" : 50,
+            "minLength" : 0
+          },
+          "objetivoPrincipal" : {
+            "type" : "string",
+            "enum" : [ "FORCA", "HIPERTROFIA", "RESISTENCIA", "CONDICIONAMENTO" ]
+          }
+        },
+        "required" : [ "frequenciaSemanalAlvo", "nome", "objetivoPrincipal" ]
+      },
+      "PersonagemResponse" : {
+        "type" : "object",
+        "properties" : {
+          "atributos" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/AtributoResponse"
+            }
+          },
+          "experienciaTotal" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "frequenciaSemanalAlvo" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "maiorSequencia" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "nivel" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "nome" : {
+            "type" : "string"
+          },
+          "objetivoPrincipal" : {
+            "type" : "string",
+            "enum" : [ "FORCA", "HIPERTROFIA", "RESISTENCIA", "CONDICIONAMENTO" ]
+          },
+          "sequenciaAtual" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "ultimoTreinoEm" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "usuario" : {
+            "$ref" : "#/components/schemas/ReferenciaResponse"
+          }
+        }
+      },
+      "PlanoTreinoRequest" : {
+        "type" : "object",
+        "properties" : {
+          "ativo" : {
+            "type" : "boolean"
+          },
+          "autorId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "descricao" : {
+            "type" : "string",
+            "maxLength" : 500,
+            "minLength" : 0
+          },
+          "itens" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/ItemPlanoTreinoRequest"
+            },
+            "maxItems" : 30,
+            "minItems" : 0
+          },
+          "nome" : {
+            "type" : "string",
+            "maxLength" : 100,
+            "minLength" : 0
+          }
+        },
+        "required" : [ "itens", "nome" ]
+      },
+      "PlanoTreinoResponse" : {
+        "type" : "object",
+        "properties" : {
+          "ativo" : {
+            "type" : "boolean"
+          },
+          "autor" : {
+            "$ref" : "#/components/schemas/ReferenciaResponse"
+          },
+          "descricao" : {
+            "type" : "string"
+          },
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "itens" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/ItemPlanoTreinoResponse"
+            }
+          },
+          "nome" : {
+            "type" : "string"
+          },
+          "usuario" : {
+            "$ref" : "#/components/schemas/ReferenciaResponse"
+          }
+        }
+      },
+      "RecompensaRequest" : {
+        "type" : "object",
+        "properties" : {
+          "descricao" : {
+            "type" : "string",
+            "maxLength" : 255,
+            "minLength" : 0
+          },
+          "experiencia" : {
+            "type" : "integer",
+            "format" : "int32",
+            "maximum" : 10000,
+            "minimum" : 0
+          },
+          "nome" : {
+            "type" : "string",
+            "maxLength" : 100,
+            "minLength" : 0
+          },
+          "pontosAtributo" : {
+            "type" : "integer",
+            "format" : "int32",
+            "maximum" : 10,
+            "minimum" : 0
+          },
+          "tipoAtributo" : {
+            "type" : "string",
+            "enum" : [ "FORCA", "RESISTENCIA", "VIGOR", "DISCIPLINA" ]
+          }
+        },
+        "required" : [ "experiencia", "nome" ]
+      },
+      "RecompensaResponse" : {
+        "type" : "object",
+        "properties" : {
+          "descricao" : {
+            "type" : "string"
+          },
+          "experiencia" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "nome" : {
+            "type" : "string"
+          },
+          "pontosAtributo" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "tipoAtributo" : {
+            "type" : "string",
+            "enum" : [ "FORCA", "RESISTENCIA", "VIGOR", "DISCIPLINA" ]
+          }
+        }
+      },
+      "RecordePessoalResponse" : {
+        "type" : "object",
+        "properties" : {
+          "alcancadoEm" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "exercicio" : {
+            "$ref" : "#/components/schemas/ReferenciaResponse"
+          },
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "serieId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "tipo" : {
+            "type" : "string",
+            "enum" : [ "MAIOR_CARGA", "MAIOR_1RM_ESTIMADO", "MAIOR_VOLUME_SERIE" ]
+          },
+          "valor" : {
+            "type" : "number"
+          }
+        }
+      },
+      "ReferenciaResponse" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "nome" : {
+            "type" : "string"
+          }
+        }
+      },
+      "SerieRequest" : {
+        "type" : "object",
+        "properties" : {
+          "cargaKg" : {
+            "type" : "number",
+            "maximum" : 1000.00,
+            "minimum" : 0.00
+          },
+          "exercicioId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "repeticoes" : {
+            "type" : "integer",
+            "format" : "int32",
+            "maximum" : 100,
+            "minimum" : 1
+          },
+          "rir" : {
+            "type" : "integer",
+            "format" : "int32",
+            "maximum" : 10,
+            "minimum" : 0
+          },
+          "rpe" : {
+            "type" : "number",
+            "maximum" : 10.0,
+            "minimum" : 1.0
+          },
+          "tipo" : {
+            "type" : "string",
+            "enum" : [ "AQUECIMENTO", "TRABALHO" ]
+          }
+        },
+        "required" : [ "cargaKg", "exercicioId", "repeticoes", "tipo" ]
+      },
+      "SerieResponse" : {
+        "type" : "object",
+        "properties" : {
+          "cargaKg" : {
+            "type" : "number"
+          },
+          "exercicio" : {
+            "$ref" : "#/components/schemas/ReferenciaResponse"
+          },
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "ordem" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "repeticoes" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "rir" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "rpe" : {
+            "type" : "number"
+          },
+          "tipo" : {
+            "type" : "string",
+            "enum" : [ "AQUECIMENTO", "TRABALHO" ]
+          },
+          "umRmEstimadoKg" : {
+            "type" : "number"
+          },
+          "volumeKg" : {
+            "type" : "number"
+          }
+        }
+      },
+      "SessaoTreinoResponse" : {
+        "type" : "object",
+        "properties" : {
+          "dataTreino" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "finalizadaEm" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "iniciadaEm" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "observacoes" : {
+            "type" : "string"
+          },
+          "planoTreino" : {
+            "$ref" : "#/components/schemas/ReferenciaResponse"
+          },
+          "series" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/SerieResponse"
+            }
+          },
+          "status" : {
+            "type" : "string",
+            "enum" : [ "EM_ANDAMENTO", "FINALIZADA", "CANCELADA" ]
+          },
+          "usuario" : {
+            "$ref" : "#/components/schemas/ReferenciaResponse"
+          },
+          "volumeTotalKg" : {
+            "type" : "number"
+          }
+        }
+      },
+      "SessaoTreinoResumoResponse" : {
+        "type" : "object",
+        "properties" : {
+          "dataTreino" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "finalizadaEm" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "iniciadaEm" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "planoTreino" : {
+            "$ref" : "#/components/schemas/ReferenciaResponse"
+          },
+          "status" : {
+            "type" : "string",
+            "enum" : [ "EM_ANDAMENTO", "FINALIZADA", "CANCELADA" ]
+          },
+          "usuario" : {
+            "$ref" : "#/components/schemas/ReferenciaResponse"
+          },
+          "volumeTotalKg" : {
+            "type" : "number"
+          }
+        }
+      },
+      "UsuarioResponse" : {
+        "type" : "object",
+        "properties" : {
+          "ativo" : {
+            "type" : "boolean"
+          },
+          "criadoEm" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "email" : {
+            "type" : "string"
+          },
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "nome" : {
+            "type" : "string"
+          },
+          "papeis" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string",
+              "enum" : [ "JOGADOR", "TREINADOR", "ADMINISTRADOR" ]
+            },
+            "uniqueItems" : true
+          }
+        }
+      }
+    }
+  }
+}
