@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -22,6 +23,7 @@ import br.edu.utfpr.ironquest.usuario.web.dto.CriarUsuarioRequest;
 import br.edu.utfpr.ironquest.usuario.web.dto.PapelResponse;
 import br.edu.utfpr.ironquest.usuario.web.dto.UsuarioResponse;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.security.SecurityRequirements;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
@@ -41,18 +43,24 @@ public class UsuarioController {
 
 	@GetMapping("/usuarios")
 	@Operation(summary = "Lista usuários; filtro opcional por ativo")
+	@PreAuthorize("hasAuthority('ROLE_PESQUISAR_USUARIO') and hasAuthority('SCOPE_read')")
 	public List<UsuarioResponse> listar(@RequestParam(required = false) Boolean ativo) {
 		return usuarioService.listar(ativo);
 	}
 
 	@GetMapping("/usuarios/{id}")
+	@PreAuthorize("(hasAuthority('ROLE_PESQUISAR_USUARIO') or @acesso.ehOProprioUsuario(#id)) and hasAuthority('SCOPE_read')")
 	public UsuarioResponse buscar(@PathVariable Long id) {
 		return usuarioService.buscar(id);
 	}
 
 	@PostMapping("/usuarios")
 	@ResponseStatus(HttpStatus.CREATED)
-	@Operation(summary = "Cadastra usuário (senha armazenada com BCrypt)")
+	@Operation(summary = "Cadastra usuário (senha armazenada com BCrypt)",
+			description = "Público: sem token, cria uma conta de JOGADOR. Informar outros papéis exige a permissão "
+					+ "ROLE_CADASTRAR_USUARIO (administrador).")
+	@SecurityRequirements
+	@PreAuthorize("@acesso.podeAtribuirPapeis(#request.papeis())")
 	public UsuarioResponse criar(@Valid @RequestBody CriarUsuarioRequest request, HttpServletResponse response) {
 		UsuarioResponse criado = usuarioService.criar(request);
 		publisher.publishEvent(new RecursoCriadoEvent(this, response, criado.id()));
@@ -60,6 +68,7 @@ public class UsuarioController {
 	}
 
 	@PutMapping("/usuarios/{id}")
+	@PreAuthorize("(hasAuthority('ROLE_CADASTRAR_USUARIO') or @acesso.ehOProprioUsuario(#id)) and hasAuthority('SCOPE_write')")
 	public UsuarioResponse atualizar(@PathVariable Long id, @Valid @RequestBody AtualizarUsuarioRequest request) {
 		return usuarioService.atualizar(id, request);
 	}
@@ -67,6 +76,7 @@ public class UsuarioController {
 	@PutMapping("/usuarios/{id}/ativo")
 	@ResponseStatus(HttpStatus.NO_CONTENT)
 	@Operation(summary = "Ativa ou desativa o usuário (atualização parcial; corpo: true ou false)")
+	@PreAuthorize("hasAuthority('ROLE_CADASTRAR_USUARIO') and hasAuthority('SCOPE_write')")
 	public void atualizarAtivo(@PathVariable Long id, @RequestBody Boolean ativo) {
 		usuarioService.atualizarAtivo(id, ativo);
 	}
@@ -74,12 +84,14 @@ public class UsuarioController {
 	@DeleteMapping("/usuarios/{id}")
 	@ResponseStatus(HttpStatus.NO_CONTENT)
 	@Operation(summary = "Exclui a conta e todo o histórico do usuário")
+	@PreAuthorize("(hasAuthority('ROLE_REMOVER_USUARIO') or @acesso.ehOProprioUsuario(#id)) and hasAuthority('SCOPE_write')")
 	public void excluir(@PathVariable Long id) {
 		usuarioService.excluir(id);
 	}
 
 	@GetMapping("/papeis")
 	@Operation(summary = "Lista papéis disponíveis")
+	@PreAuthorize("hasAuthority('ROLE_PESQUISAR_CATALOGO') and hasAuthority('SCOPE_read')")
 	public List<PapelResponse> listarPapeis() {
 		return usuarioService.listarPapeis();
 	}

@@ -21,6 +21,15 @@ import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.orm.ObjectOptimisticLockingFailureException;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.authentication.AnonymousAuthenticationToken;
+import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.security.authentication.DisabledException;
+import org.springframework.security.authentication.InsufficientAuthenticationException;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.AuthenticationException;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.oauth2.core.OAuth2AuthenticationException;
 import org.springframework.validation.BindingResult;
 import org.springframework.validation.FieldError;
 import org.springframework.validation.ObjectError;
@@ -140,6 +149,41 @@ public class TratadorGlobalExcecoes extends ResponseEntityExceptionHandler {
 	public ResponseEntity<Object> tratarConcorrencia(ObjectOptimisticLockingFailureException ex) {
 		String mensagemUsuario = mensagem("recurso.atualizacao-concorrente");
 		return responder(HttpStatus.CONFLICT, "erro.titulo.atualizacao-concorrente", mensagemUsuario,
+				List.of(erro(null, mensagemUsuario, ex)));
+	}
+
+	/**
+	 * Checkpoint 3: falta de autenticação (sem token, token inválido ou expirado, credenciais erradas). Chega aqui
+	 * pelos filtros do Spring Security ({@code RespostasSeguranca}), que já definiram o {@code WWW-Authenticate}.
+	 */
+	@ExceptionHandler(AuthenticationException.class)
+	public ResponseEntity<Object> tratarNaoAutenticado(AuthenticationException ex) {
+		String codigo = switch (ex) {
+			case OAuth2AuthenticationException e -> "autenticacao.token-invalido";
+			case BadCredentialsException e -> "autenticacao.credenciais-invalidas";
+			case DisabledException e -> "autenticacao.usuario-inativo";
+			case InsufficientAuthenticationException e -> "autenticacao.obrigatoria";
+			default -> "autenticacao.obrigatoria";
+		};
+		String mensagemUsuario = mensagem(codigo);
+		return responder(HttpStatus.UNAUTHORIZED, "erro.titulo.nao-autenticado", mensagemUsuario,
+				List.of(erro(null, mensagemUsuario, ex)));
+	}
+
+	/**
+	 * Checkpoint 3: usuário autenticado sem a permissão, o escopo ou a posse exigidos pelo {@code @PreAuthorize}.
+	 * Requisição anônima em rota pública (ex.: cadastro pedindo papel de administrador) responde 401.
+	 */
+	@ExceptionHandler(AccessDeniedException.class)
+	public ResponseEntity<Object> tratarAcessoNegado(AccessDeniedException ex) {
+		Authentication autenticacao = SecurityContextHolder.getContext().getAuthentication();
+		if (autenticacao == null || autenticacao instanceof AnonymousAuthenticationToken) {
+			String mensagemUsuario = mensagem("autenticacao.obrigatoria");
+			return responder(HttpStatus.UNAUTHORIZED, "erro.titulo.nao-autenticado", mensagemUsuario,
+					List.of(erro(null, mensagemUsuario, ex)));
+		}
+		String mensagemUsuario = mensagem("acesso.negado");
+		return responder(HttpStatus.FORBIDDEN, "erro.titulo.acesso-negado", mensagemUsuario,
 				List.of(erro(null, mensagemUsuario, ex)));
 	}
 

@@ -5,6 +5,7 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -62,6 +63,11 @@ public class SessaoTreinoService {
 			Pageable pageable) {
 		usuarioService.buscarEntidade(usuarioId);
 		return pesquisar(filtro.doUsuario(usuarioId), pageable);
+	}
+
+	/** Dono da sessão (controle de acesso); vazio se a sessão não existe. */
+	public Optional<Long> buscarIdDoUsuario(Long sessaoId) {
+		return sessaoTreinoRepository.findUsuarioIdById(sessaoId);
 	}
 
 	public SessaoTreinoResponse buscar(Long id) {

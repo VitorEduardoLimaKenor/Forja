@@ -1,5 +1,7 @@
 package br.edu.utfpr.ironquest.personagem.service;
 
+import java.util.Optional;
+
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -33,6 +35,11 @@ public class PersonagemService {
 		Personagem personagem = new Personagem(usuario, request.nome().trim(), request.objetivoPrincipal(),
 				request.frequenciaSemanalAlvo());
 		return PersonagemResponse.de(personagemRepository.save(personagem));
+	}
+
+	/** Dono do personagem (controle de acesso); vazio se o personagem não existe. */
+	public Optional<Long> buscarIdDoUsuario(Long personagemId) {
+		return personagemRepository.findUsuarioIdById(personagemId);
 	}
 
 	public PersonagemResponse buscar(Long id) {

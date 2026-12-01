@@ -10,13 +10,228 @@ Aluno: Vitor Eduardo de Lima Kenor (RA 2576791).
 | Checkpoint | Conteúdo | Situação |
 |---|---|---|
 | 1. Arquitetura e banco de dados | Monólito modular, 15 entidades, migrações Flyway V1 a V5, cadastros base, Swagger | Entregue |
-| 2. Funcionalidades | Tratamento de erros, Bean Validation, eventos, atualização parcial, relacionamentos, regras de negócio, filtro e paginação | Esta entrega |
+| 2. Funcionalidades | Tratamento de erros, Bean Validation, eventos, atualização parcial, relacionamentos, regras de negócio, filtro e paginação | Entregue |
+| 3. Segurança | HTTP Basic e OAuth 2 (password flow) trocados por perfil, JWT, refresh token em cookie, CORS, usuários e permissões no banco, `@PreAuthorize` em todos os endpoints e logout | Esta entrega |
 
 Ficam para os próximos checkpoints:
 
-- autenticação com JWT e aplicação do RBAC nos endpoints;
 - motor de progressão (experiência, nível, atributos, conquistas e missões);
 - frontend Angular.
+
+## Checkpoint 3: segurança
+
+As aulas protegem a API do curso com Spring Security: HTTP Basic, OAuth 2 com password flow, JWT, refresh token em cookie, CORS, usuários no banco, permissões de acesso e logout. No IronQuest, as mesmas peças ficam no módulo `seguranca`:
+
+| Curso | IronQuest |
+|---|---|
+| `BasicSecurityConfig` e `OAuthSecurityConfig` com `@Profile` | `BasicSecurityConfig` (perfil `basic-security`) e `OAuthSecurityConfig` (perfil padrão `oauth-security`) |
+| `AuthorizationServerConfig` com os clientes `angular` e `mobile` | `AuthorizationServerConfig`, `ClientesOAuth` e `TokenController` (`POST /oauth/token`) |
+| `ResourceServerConfig` | `ResourceServerConfig` (OAuth 2 Resource Server do Spring Security) |
+| `JwtAccessTokenConverter` com a chave `"algaworks"` | `OAuthSecurityConfig`: `JwtEncoder` e `JwtDecoder` HS256 com a chave `ironquest.seguranca.jwt.chave-secreta` |
+| `CustomTokenEnhancer` (nome no token) | `EmissorTokens` (claims `nome`, `usuario_id`, `papeis` e `authorities`) |
+| `RefreshTokenPostProcessor` | `RefreshTokenCookiePostProcessor` |
+| `RefreshTokenCookiePreProcessorFilter` | mesmo nome |
+| `CorsFilter` | `CorsConfig` (`CorsConfigurationSource` usado pelo Spring Security) |
+| `AlgamoneyApiProperty` | `SegurancaProperties` (`ironquest.seguranca.*`) |
+| `AppUserDetailsService` e `UsuarioSistema` | mesmos nomes |
+| `GeradorDeSenha` | mesmo nome |
+| Tabelas `usuario`, `permissao` e `usuario_permissao` | `usuario`, `papel` e `usuario_papel` (checkpoint 1), mais `permissao` e `papel_permissao` (V7) |
+| `ROLE_CADASTRAR_CATEGORIA`, `ROLE_PESQUISAR_PESSOA`... | `ROLE_CADASTRAR_CATALOGO`, `ROLE_REGISTRAR_TREINO`... (13 permissões) |
+| `#oauth2.hasScope('write')` | `hasAuthority('SCOPE_write')` |
+| `TokenResource` (`DELETE /tokens/revoke`) | `TokenRevokeController` (mesma rota) |
+
+### Aula por aula
+
+A coluna "Postman" indica a pasta da coleção que demonstra a aula.
+
+| Aula | Aplicação no IronQuest | Onde está | Postman |
+|---|---|---|---|
+| 01. Basic Auth | Spring Security com HTTP Basic, sem sessão no servidor (stateless) e sem CSRF. O cadastro público e o Swagger ficam liberados; o resto exige login. | `seguranca/config/BasicSecurityConfig` | Seg. Aulas 01 e 02 |
+| 02. Tipo de segurança com Profile | O perfil `basic-security` liga o HTTP Basic. Sem ele (perfil padrão `oauth-security`), valem OAuth 2 e JWT. | `@Profile` nas classes de `seguranca/config`, `spring.profiles.default` | Seg. Aulas 01 e 02 |
+| 03. OAuth 2 | Papéis do OAuth no projeto: dono do recurso = jogador; cliente = frontend Angular ou app móvel; servidor de autorização = `/oauth/token`; servidor de recursos = `/api/**`. | Conceitual | |
+| 04. OAuth 2 e password flow | `POST /oauth/token` com `grant_type=password`. O cliente se autentica com HTTP Basic (`angular` / `@ngul@r0`) e a API confere e-mail e senha do usuário. Os erros seguem a RFC 6749 (`invalid_grant`, `invalid_client`...). | `AuthorizationServerConfig`, `ClientesOAuth`, `TokenController`, `ResourceServerConfig` | Checkpoint 3 - Login; Seg. Aulas 03 e 04 |
+| 05. JWT | O access token é um JWT assinado com HMAC-SHA256. O resource server confere assinatura, expiração, emissor e tipo do token. | `OAuthSecurityConfig` | Seg. Aulas 05 e 06 |
+| 06. JWT aplicado ao projeto | Claims: `sub` (e-mail), `usuario_id`, `nome`, `papeis`, `authorities` (permissões), `scope`, `client_id`, `jti` e `exp` (30 minutos). | `EmissorTokens`, `ClaimsToken` | Seg. Aulas 05 e 06 |
+| 07. Access token e refresh token | `grant_type=refresh_token` gera um novo par de tokens; cada renovação emite um novo refresh token. O refresh token (24 horas) não é aceito como access token. | `EmissorTokens.renovar` | Seg. Aulas 07 a 09 |
+| 08. Refresh token no cookie | O refresh token sai do corpo e vai para o cookie `refreshToken`: `HttpOnly`, `SameSite=Strict`, `Path=/oauth/token` e `Secure` quando `ironquest.seguranca.enable-https=true`. | `RefreshTokenCookiePostProcessor` | Seg. Aulas 07 a 09 |
+| 09. Refresh token na requisição | Na renovação, um filtro copia o cookie para o parâmetro `refresh_token`. O frontend envia só `grant_type=refresh_token`. | `RefreshTokenCookiePreProcessorFilter` | Seg. Aulas 07 a 09 |
+| 10. CORS | A origem do Angular (`http://localhost:4200`, configurável em `CORS_ORIGENS`) é liberada em `/api/**`, `/oauth/**` e `/tokens/**`, com credenciais (cookie). O preflight de outra origem responde 403. | `seguranca/cors/CorsConfig` | Seg. Aula 10 |
+| 11. Usuário no banco de dados | O login consulta a tabela `usuario` (e-mail e hash BCrypt). Usuário inativo não faz login nem renova o token. Os usuários iniciais estão na migração V7. | `AppUserDetailsService`, `UsuarioSistema`, `GeradorDeSenha`, `V7__criar_permissoes_e_usuarios_iniciais.sql` | Seg. Aulas 11 e 12 |
+| 12. Permissões de acesso | Tabelas `permissao` e `papel_permissao`. As permissões viram `authorities` no token e são conferidas com `@EnableMethodSecurity` e `@PreAuthorize("hasAuthority('ROLE_...') and hasAuthority('SCOPE_read')")`. O cliente `mobile` só tem o escopo `read`. | `MetodoSecurityConfig`, controllers | Seg. Aulas 11 e 12 |
+| 13. Desafio: permissões do projeto final | Os 53 endpoints da API têm `@PreAuthorize` com permissão, escopo e, nos dados de jogador, posse do recurso (`@acesso`). Ver [Permissões de acesso](#permissões-de-acesso-desafio). | `seguranca/acesso/ControleAcesso`, controllers | Seg. Aula 13 |
+| 14. Logout | `DELETE /tokens/revoke` apaga o cookie e revoga os refresh tokens emitidos até o logout. | `TokenRevokeController`, `V8__adicionar_revogacao_tokens.sql` | Seg. Aula 14 |
+
+### Como autenticar
+
+Usuários iniciais, criados pela migração V7. Troque as senhas antes de publicar a API.
+
+| E-mail | Senha | Papel |
+|---|---|---|
+| `admin@ironquest.dev` | `admin123` | ADMINISTRADOR |
+| `treinador@ironquest.dev` | `treinador123` | TREINADOR |
+| `jogador@ironquest.dev` | `jogador123` | JOGADOR |
+
+Clientes OAuth, definidos em `application.yml` (o segredo fica guardado como hash BCrypt):
+
+| client_id | client_secret | Escopos |
+|---|---|---|
+| `angular` | `@ngul@r0` | `read`, `write` |
+| `mobile` | `m0b1l30` | `read` |
+
+```bash
+# 1. Login (password flow). O refresh token volta no cookie refreshToken.
+curl -i -u 'angular:@ngul@r0' -c cookies.txt \
+  -d grant_type=password -d username=admin@ironquest.dev -d password=admin123 \
+  http://localhost:8080/oauth/token
+
+# 2. Chamada à API com o access token
+curl -H "Authorization: Bearer <access_token>" http://localhost:8080/api/grupos-musculares
+
+# 3. Renovação: basta o grant_type, o refresh token vai no cookie
+curl -u 'angular:@ngul@r0' -b cookies.txt -c cookies.txt \
+  -d grant_type=refresh_token http://localhost:8080/oauth/token
+
+# 4. Logout
+curl -i -X DELETE -H "Authorization: Bearer <access_token>" http://localhost:8080/tokens/revoke
+```
+
+Resposta do login (o `refresh_token` não aparece no corpo):
+
+```json
+{
+  "access_token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9...",
+  "token_type": "bearer",
+  "expires_in": 1800,
+  "scope": "read write",
+  "jti": "daaaf4f4-a2de-4e9b-aac4-08e087e548fb"
+}
+```
+
+Conteúdo (payload) do access token do jogador de exemplo:
+
+```json
+{
+  "sub": "jogador@ironquest.dev",
+  "usuario_id": 3,
+  "nome": "Jogador Demo",
+  "papeis": ["JOGADOR"],
+  "authorities": [
+    "ROLE_CADASTRAR_PLANO", "ROLE_PESQUISAR_CATALOGO", "ROLE_PESQUISAR_PLANO",
+    "ROLE_PESQUISAR_TREINO", "ROLE_REGISTRAR_TREINO", "ROLE_REMOVER_PLANO"
+  ],
+  "scope": "read write",
+  "client_id": "angular",
+  "token_use": "access",
+  "iss": "ironquest-api",
+  "iat": 1796064667,
+  "exp": 1796066467,
+  "jti": "0502cf28-2ca7-4bff-83a4-df729cc7f21b"
+}
+```
+
+**Swagger UI:** clique em **Authorize**, escolha `oauth2 (OAuth2, password)` e informe e-mail, senha, `client_id` `angular` e `client_secret` `@ngul@r0`.
+
+**HTTP Basic (aulas 01 e 02):** suba a API com o perfil `basic-security` e envie e-mail e senha em cada requisição:
+
+```bash
+./mvnw spring-boot:run -Dspring-boot.run.profiles=basic-security
+curl -u admin@ironquest.dev:admin123 http://localhost:8080/api/grupos-musculares
+```
+
+### Permissões de acesso (desafio)
+
+Cada papel recebe um conjunto de permissões (tabela `papel_permissao`). O usuário recebe as permissões de todos os seus papéis.
+
+| Permissão | Para que serve | JOGADOR | TREINADOR | ADMINISTRADOR |
+|---|---|:-:|:-:|:-:|
+| `ROLE_PESQUISAR_CATALOGO` | Consultar grupos musculares, exercícios, recompensas, conquistas e papéis | ✓ | ✓ | ✓ |
+| `ROLE_CADASTRAR_CATALOGO` | Cadastrar, editar, ativar e desativar itens do catálogo | | | ✓ |
+| `ROLE_REMOVER_CATALOGO` | Excluir itens do catálogo | | | ✓ |
+| `ROLE_PESQUISAR_USUARIO` | Listar e consultar qualquer usuário | | ✓ | ✓ |
+| `ROLE_CADASTRAR_USUARIO` | Cadastrar com qualquer papel; editar, ativar e desativar contas de outras pessoas | | | ✓ |
+| `ROLE_REMOVER_USUARIO` | Excluir contas de outras pessoas | | | ✓ |
+| `ROLE_PESQUISAR_TREINO` | Consultar sessões, séries, recordes, personagem e jornada | ✓ | ✓ | ✓ |
+| `ROLE_REGISTRAR_TREINO` | Iniciar, finalizar, cancelar e excluir sessões; registrar séries; manter o personagem | ✓ | ✓ | ✓ |
+| `ROLE_PESQUISAR_PLANO` | Consultar planos de treino | ✓ | ✓ | ✓ |
+| `ROLE_CADASTRAR_PLANO` | Criar, editar, ativar e desativar planos | ✓ | ✓ | ✓ |
+| `ROLE_REMOVER_PLANO` | Excluir planos | ✓ | ✓ | ✓ |
+| `ROLE_ACOMPANHAR_JOGADORES` | Consultar dados de qualquer jogador e montar planos para ele | | ✓ | ✓ |
+| `ROLE_MODERAR_JOGADORES` | Registrar ou corrigir sessões, séries e personagem de qualquer jogador | | | ✓ |
+
+A permissão diz **o que** o usuário pode fazer; a posse diz **de quem**. Nos dados de jogador, o `@PreAuthorize` também chama o bean `ControleAcesso` (`@acesso`):
+
+```java
+@PostMapping("/usuarios/{usuarioId}/sessoes-treino")
+@PreAuthorize("hasAuthority('ROLE_REGISTRAR_TREINO') and hasAuthority('SCOPE_write') and @acesso.podeAlterarJogador(#usuarioId)")
+public SessaoTreinoResponse iniciar(@PathVariable Long usuarioId, ...)
+```
+
+| Regra de posse | Quem passa |
+|---|---|
+| `podeVerJogador(usuarioId)` | O próprio usuário ou quem tem `ROLE_ACOMPANHAR_JOGADORES` |
+| `podeAlterarJogador(usuarioId)` | O próprio usuário ou quem tem `ROLE_MODERAR_JOGADORES` |
+| `podeMontarPlanoPara(usuarioId)` | O próprio usuário ou quem tem `ROLE_ACOMPANHAR_JOGADORES` |
+| `podeVerPlano(id)`, `podeAlterarPlano(id)` | O dono, o autor do plano ou quem tem `ROLE_ACOMPANHAR_JOGADORES` |
+| `podeIndicarAutor(autorId)` | Autor vazio ou o próprio usuário; indicar outra pessoa exige `ROLE_MODERAR_JOGADORES` |
+| `podeAtribuirPapeis(papeis)` | Sem papéis ou só JOGADOR; outros papéis exigem `ROLE_CADASTRAR_USUARIO` |
+
+Resultado por papel:
+
+| Ação | Jogador | Treinador | Administrador |
+|---|---|---|---|
+| Consultar o catálogo | ✓ | ✓ | ✓ |
+| Cadastrar, alterar e excluir itens do catálogo | | | ✓ |
+| Criar conta (`POST /api/usuarios`) | Público, sem token: sempre JOGADOR | | Com qualquer papel |
+| Consultar, editar e excluir a própria conta | ✓ | ✓ | ✓ |
+| Listar e consultar outros usuários | | ✓ | ✓ |
+| Ativar e desativar contas; editar e excluir contas de outros | | | ✓ |
+| Registrar sessões e séries; manter o personagem | Próprios | Próprios | De qualquer jogador |
+| Consultar sessões, recordes, personagem e jornada | Próprios | De qualquer jogador | De qualquer jogador |
+| Criar, alterar e excluir planos | Próprios | De qualquer jogador | De qualquer jogador |
+| `GET /api/sessoes-treino` sem `usuarioId` | Só as próprias sessões | Todas | Todas |
+
+Respostas de segurança, no mesmo formato dos demais erros:
+
+```json
+{
+  "title": "Acesso negado",
+  "status": 403,
+  "detail": "Você não tem permissão para realizar esta operação",
+  "instance": "/api/grupos-musculares",
+  "erros": [
+    {
+      "mensagemUsuario": "Você não tem permissão para realizar esta operação",
+      "mensagemDesenvolvedor": "org.springframework.security.authorization.AuthorizationDeniedException: Access Denied"
+    }
+  ]
+}
+```
+
+O endpoint `/oauth/token` responde no formato do OAuth 2: `{"error": "invalid_grant", "error_description": "Usuário inexistente ou senha inválida"}`.
+
+### Diferenças em relação ao curso
+
+- **Servidor de autorização:** o curso usa o `spring-security-oauth2` (`@EnableAuthorizationServer`), projeto descontinuado e incompatível com o Spring Boot 4. O Spring Authorization Server atual segue o OAuth 2.1, que removeu o password flow. Para manter o fluxo das aulas, o endpoint `/oauth/token` foi escrito no projeto (`TokenController`), seguindo a RFC 6749 (seções 4.3, 5 e 6). A validação dos tokens usa o resource server oficial do Spring Security.
+- **Escopos:** `#oauth2.hasScope('read')` virou `hasAuthority('SCOPE_read')`, o padrão do Spring Security atual.
+- **Permissões por papel:** o curso liga as permissões direto ao usuário (`usuario_permissao`). Aqui elas pertencem aos papéis (`papel_permissao`), aproveitando o RBAC do checkpoint 1.
+- **Posse dos dados:** além da permissão, cada endpoint de dados de jogador confere se o recurso pertence ao usuário logado. No curso, quem tem `ROLE_PESQUISAR_LANCAMENTO` vê os lançamentos de todos.
+- **Logout:** o curso só apaga o cookie. Aqui o logout também invalida no servidor os refresh tokens emitidos até aquele momento (coluna `usuario.tokens_revogados_em`). O access token não tem estado e vale até expirar, por isso dura 30 minutos.
+- **Tipo do token:** access e refresh token levam a claim `token_use`. Um refresh token enviado no cabeçalho `Authorization` é recusado.
+- **CORS:** em vez de um `CorsFilter` escrito à mão, a configuração é entregue ao Spring Security (`http.cors()`), que responde ao preflight antes da autenticação.
+- **Erros:** 401 e 403 seguem o formato RFC 9457 dos outros erros, com mensagens em `messages.properties`.
+- **Basic com usuários do banco:** no perfil `basic-security`, o login também consulta a tabela `usuario`. O usuário recebe os escopos `read` e `write`, e as mesmas regras de `@PreAuthorize` valem nos dois perfis.
+
+### Configuração em produção
+
+| Variável | Padrão | Uso |
+|---|---|---|
+| `JWT_CHAVE_SECRETA` | Chave de desenvolvimento | Chave HMAC que assina os tokens, com no mínimo 32 bytes. Troque obrigatoriamente. |
+| `SEGURANCA_HTTPS` | `false` | `true` marca o cookie do refresh token como `Secure` (só trafega em HTTPS). |
+| `CORS_ORIGENS` | `http://localhost:4200` | Origens do frontend, separadas por vírgula. |
+| `JWT_VALIDADE_ACCESS_TOKEN`, `JWT_VALIDADE_REFRESH_TOKEN` | `30m`, `24h` | Validade dos tokens. |
+| `SPRING_PROFILES_ACTIVE` | Vazio (vale `oauth-security`) | `basic-security` troca para HTTP Basic. |
+
+Troque também as senhas dos usuários iniciais e os segredos dos clientes OAuth (gere os hashes com `GeradorDeSenha`).
 
 ## Checkpoint 2: funcionalidades
 
@@ -73,10 +288,10 @@ A coluna "Postman" indica a pasta da coleção [IronQuest.postman_collection.jso
 | Camada | Tecnologia |
 |---|---|
 | Linguagem | Java 21 |
-| Framework | Spring Boot 4.1 (Web MVC, Data JPA, Validation) |
+| Framework | Spring Boot 4.1 (Web MVC, Data JPA, Validation, Security) |
 | Persistência | Hibernate 7 (Criteria API e metamodelo JPA), MySQL 8.4, Flyway 12 |
 | JSON | Jackson 3 |
-| Senhas | BCrypt (`spring-security-crypto`) |
+| Segurança | Spring Security 7: HTTP Basic, OAuth 2 Resource Server, JWT (Nimbus JOSE, HS256) e BCrypt |
 | Documentação | springdoc-openapi 3 (Swagger UI) |
 | Testes | JUnit 5, MockMvc, Testcontainers (MySQL), Postman/Newman |
 
@@ -88,12 +303,19 @@ A API é um **monólito modular**: um único deploy, dividido em módulos de dom
 
 ```
 br.edu.utfpr.ironquest
-├── shared        EntidadeBase, exceções, tratador de erros, eventos, CORS, relógio, BCrypt
+├── shared        EntidadeBase, exceções, tratador de erros, eventos, relógio, BCrypt
 │   ├── event         RecursoCriadoEvent, RecursoCriadoListener
 │   ├── exception     IronQuestException e subclasses (404, 409, 422, 400)
 │   ├── openapi       OpenApiConfig (configuração da documentação)
 │   └── web           TratadorGlobalExcecoes, Erro, ReferenciaResponse
-├── usuario       Usuario, Papel, UsuarioInativoException
+├── seguranca     Spring Security (checkpoint 3)
+│   ├── config        BasicSecurityConfig, OAuthSecurityConfig, AuthorizationServerConfig, ResourceServerConfig
+│   ├── token         TokenController (/oauth/token), EmissorTokens, cookie do refresh token, logout
+│   ├── usuario       AppUserDetailsService, UsuarioSistema
+│   ├── acesso        ControleAcesso (@acesso no @PreAuthorize), UsuarioLogado
+│   ├── cors          CorsConfig
+│   └── util          GeradorDeSenha
+├── usuario       Usuario, Papel, Permissao, UsuarioInativoException
 ├── personagem    Personagem, Atributo, objetivos pessoais
 ├── treino        GrupoMuscular, Exercicio, PlanoTreino, SessaoTreino, Serie, RecordePessoal
 │   └── repository
@@ -110,9 +332,12 @@ Cada módulo:
 
 ```mermaid
 flowchart LR
-    Angular[Frontend Angular] -->|HTTP/JSON| Web
+    Angular[Frontend Angular] -->|POST /oauth/token| Token
+    Angular -->|HTTP/JSON + Bearer JWT| Filtros
     subgraph API Spring Boot
-        Web[web: controllers + DTOs] --> Service[service: regras de negócio]
+        Token[TokenController: emite JWT] -.->|refresh token em cookie| Angular
+        Filtros[Spring Security: CORS + validação do JWT] --> Web
+        Web[web: controllers + DTOs + @PreAuthorize] --> Service[service: regras de negócio]
         Web -.->|publica| Evento[RecursoCriadoEvent]
         Evento -.-> Listener[RecursoCriadoListener: Location]
         Service --> Domain[domain: entidades]
@@ -120,7 +345,7 @@ flowchart LR
         Erros[TratadorGlobalExcecoes] -.->|messages.properties| Web
     end
     Repo -->|Hibernate| DB[(MySQL)]
-    Flyway[Flyway] -->|migrações V1 a V6| DB
+    Flyway[Flyway] -->|migrações V1 a V8| DB
 ```
 
 Regras de dependência:
@@ -155,6 +380,8 @@ Todos os erros têm o mesmo formato. Exemplo de `POST /api/usuarios` com dados i
 | JSON malformado, corpo ausente, atributo desconhecido, valor fora do enum | 400 | O atributo 'apelido' não é reconhecido |
 | Bean Validation | 400 | Senha deve ter entre 8 e 72 caracteres |
 | Parâmetro com tipo errado, ordenação não permitida | 400 | Valor 'abc' inválido para o parâmetro 'id' |
+| Sem token, token inválido ou expirado | 401 | Autentique-se para acessar este recurso |
+| Sem permissão, escopo ou posse do recurso | 403 | Você não tem permissão para realizar esta operação |
 | Recurso inexistente | 404 | Sessão de treino de id 9 não encontrado(a) |
 | Duplicidade ou vínculo | 409 | Já existe um usuário com o e-mail ana@ironquest.dev |
 | Restrição do banco violada | 409 | Operação não permitida: o registro está vinculado a outros dados... |
@@ -203,6 +430,8 @@ A sessão acima começou às 01:30 em UTC. No fuso de Brasília, isso ainda é 3
 erDiagram
     USUARIO ||--o{ USUARIO_PAPEL : possui
     PAPEL ||--o{ USUARIO_PAPEL : atribuido
+    PAPEL ||--o{ PAPEL_PERMISSAO : concede
+    PERMISSAO ||--o{ PAPEL_PERMISSAO : atribuida
     USUARIO ||--o| PERSONAGEM : controla
     PERSONAGEM ||--|{ ATRIBUTO : tem
     GRUPO_MUSCULAR ||--o{ EXERCICIO : agrupa
@@ -232,6 +461,12 @@ erDiagram
         varchar email UK
         varchar senha_hash
         boolean ativo
+        datetime tokens_revogados_em
+    }
+    PERMISSAO {
+        bigint id PK
+        varchar codigo UK
+        varchar descricao
     }
     SESSAO_TREINO {
         bigint id PK
@@ -266,6 +501,8 @@ erDiagram
 | `V4__criar_modulo_progressao` | `recompensa`, `conquista`, `conquista_personagem`, `missao`, `objetivo`, `evento_progressao` |
 | `V5__inserir_dados_iniciais` | 3 papéis, 10 grupos musculares, 17 exercícios, 5 recompensas e 5 conquistas |
 | `V6__adicionar_data_treino` | Coluna `data_treino` (preenchida para sessões antigas) e índice `(usuario_id, data_treino)` |
+| `V7__criar_permissoes_e_usuarios_iniciais` | `permissao`, `papel_permissao`, 13 permissões distribuídas entre os papéis e 3 usuários iniciais (administrador, treinador e jogador) |
+| `V8__adicionar_revogacao_tokens` | Coluna `usuario.tokens_revogados_em`, preenchida no logout |
 
 Integridade garantida pelo banco:
 
@@ -312,6 +549,7 @@ docker compose up -d
 2. Confirme que o projeto usa o JDK 21 em **Project > Properties > Java Build Path**.
 3. Clique com o botão direito em `IronQuestApplication` e escolha **Run As > Spring Boot App**.
 4. Se a senha do MySQL não for `root`, defina `DB_PASSWORD` em **Run Configurations > Environment**.
+5. Para testar o HTTP Basic (aulas 01 e 02), informe `basic-security` no campo **Profile** do **Run Configurations**. Sem perfil, a API usa OAuth 2 com JWT.
 
 Classes como `SessaoTreino_` são geradas na compilação pelo `hibernate-processor`. Se o STS indicar que elas não existem, clique com o botão direito no projeto e escolha **Maven > Update Project**.
 
@@ -324,7 +562,8 @@ mvnw.cmd spring-boot:run      # Windows
 
 ### 4. Endereços
 
-- API: `http://localhost:8080/api`
+- API: `http://localhost:8080/api` (exige token; veja [Como autenticar](#como-autenticar))
+- Token (OAuth 2): `http://localhost:8080/oauth/token`
 - Swagger UI: `http://localhost:8080/swagger-ui.html`
 - OpenAPI JSON: `http://localhost:8080/v3/api-docs`
 - OpenAPI YAML: `http://localhost:8080/v3/api-docs.yaml`
@@ -345,8 +584,11 @@ bash swagger/exportar.sh
 
 ## Endpoints
 
+Todos os endpoints exigem `Authorization: Bearer <access_token>`, exceto o cadastro público (`POST /api/usuarios`), o endpoint de token (cliente via HTTP Basic) e a documentação. As permissões de cada um estão em [Permissões de acesso](#permissões-de-acesso-desafio).
+
 | Recurso | Endpoints |
 |---|---|
+| Autenticação | `POST /oauth/token` (`grant_type=password` ou `refresh_token`) · `DELETE /tokens/revoke` (logout) |
 | Papéis | `GET /api/papeis` |
 | Usuários | `GET /api/usuarios?ativo=` · `POST /api/usuarios` · `GET, PUT, DELETE /api/usuarios/{id}` · `PUT /api/usuarios/{id}/ativo` |
 | Personagem | `POST, GET /api/usuarios/{usuarioId}/personagem` · `GET, PUT /api/personagens/{id}` |
@@ -368,7 +610,7 @@ bash swagger/exportar.sh
 1. Importe `postman/IronQuest.postman_collection.json`.
 2. Com a API rodando, use **Run collection**.
 
-A coleção tem 77 requisições em 17 pastas, uma por aula, executadas em ordem. As 146 asserções conferem status, mensagens, cabeçalho `Location`, filtros e paginação. A última pasta remove os dados criados, então a coleção pode ser executada várias vezes.
+A coleção tem 111 requisições em 26 pastas, uma por aula, executadas em ordem. A primeira pasta faz o login do administrador e guarda o access token, usado pela autenticação Bearer da coleção. As pastas "Seg." demonstram as aulas de segurança: 401 e 403, erros do OAuth 2, conteúdo do JWT, renovação pelo cookie, CORS, permissões de jogador, treinador e cliente `mobile`, e logout. As 206 asserções conferem status, mensagens, cabeçalhos, cookies, filtros e paginação. A última pasta remove os dados criados, então a coleção pode ser executada várias vezes.
 
 Pela linha de comando:
 
@@ -378,7 +620,7 @@ npx newman run postman/IronQuest.postman_collection.json
 
 ### JUnit
 
-Os testes de integração precisam do Docker em execução (Testcontainers sobe um MySQL 8.4 descartável):
+Os testes de integração precisam do Docker em execução (Testcontainers sobe um MySQL 8.4 descartável). Eles fazem login de verdade em `/oauth/token`: as requisições da classe base `TesteIntegracao` levam o token do administrador inicial.
 
 ```bash
 ./mvnw test
@@ -392,4 +634,6 @@ Os testes de integração precisam do Docker em execução (Testcontainers sobe 
 | `RegrasCadastroIntegrationTest` | Aulas 07, 08, 09 e 14: `Location`, atualização parcial, usuário inativo e exclusões |
 | `PesquisaSessoesIntegrationTest` | Aulas 10, 11, 15 e 16: relacionamentos, `LocalDate`, filtros, paginação e ordenação |
 | `RestricoesBancoTest` | Restrições do banco: idempotência, unicidade, `CHECK` e cascata |
+| `SegurancaIntegrationTest` | Checkpoint 3: 401 e 403 padronizados, password flow e erros do OAuth 2, claims do JWT, cookie e rotação do refresh token, CORS, cliente `mobile` só leitura, cadastro público, posse dos dados de jogador, treinador, usuário inativo e logout |
+| `SegurancaBasicIntegrationTest` | Aulas 01 e 02: perfil `basic-security` com usuários e permissões do banco |
 | `MensagensTest` | Toda chave de mensagem usada no código existe em `messages.properties` |

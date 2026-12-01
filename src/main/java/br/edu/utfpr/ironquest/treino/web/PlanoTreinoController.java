@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -37,6 +38,7 @@ public class PlanoTreinoController {
 	}
 
 	@GetMapping("/usuarios/{usuarioId}/planos-treino")
+	@PreAuthorize("hasAuthority('ROLE_PESQUISAR_PLANO') and hasAuthority('SCOPE_read') and @acesso.podeVerJogador(#usuarioId)")
 	public List<PlanoTreinoResponse> listar(@PathVariable Long usuarioId) {
 		return planoTreinoService.listarDoUsuario(usuarioId);
 	}
@@ -44,6 +46,7 @@ public class PlanoTreinoController {
 	@PostMapping("/usuarios/{usuarioId}/planos-treino")
 	@ResponseStatus(HttpStatus.CREATED)
 	@Operation(summary = "Cria plano de treino; itens seguem a ordem da lista")
+	@PreAuthorize("hasAuthority('ROLE_CADASTRAR_PLANO') and hasAuthority('SCOPE_write') and @acesso.podeMontarPlanoPara(#usuarioId) and @acesso.podeIndicarAutor(#request.autorId())")
 	public PlanoTreinoResponse criar(@PathVariable Long usuarioId, @Valid @RequestBody PlanoTreinoRequest request,
 			HttpServletResponse response) {
 		PlanoTreinoResponse criado = planoTreinoService.criar(usuarioId, request);
@@ -52,12 +55,14 @@ public class PlanoTreinoController {
 	}
 
 	@GetMapping("/planos-treino/{id}")
+	@PreAuthorize("hasAuthority('ROLE_PESQUISAR_PLANO') and hasAuthority('SCOPE_read') and @acesso.podeVerPlano(#id)")
 	public PlanoTreinoResponse buscar(@PathVariable Long id) {
 		return planoTreinoService.buscar(id);
 	}
 
 	@PutMapping("/planos-treino/{id}")
 	@Operation(summary = "Atualiza plano; a lista de itens substitui a anterior")
+	@PreAuthorize("hasAuthority('ROLE_CADASTRAR_PLANO') and hasAuthority('SCOPE_write') and @acesso.podeAlterarPlano(#id) and @acesso.podeIndicarAutor(#request.autorId())")
 	public PlanoTreinoResponse atualizar(@PathVariable Long id, @Valid @RequestBody PlanoTreinoRequest request) {
 		return planoTreinoService.atualizar(id, request);
 	}
@@ -65,6 +70,7 @@ public class PlanoTreinoController {
 	@PutMapping("/planos-treino/{id}/ativo")
 	@ResponseStatus(HttpStatus.NO_CONTENT)
 	@Operation(summary = "Ativa ou desativa o plano (atualização parcial; corpo: true ou false)")
+	@PreAuthorize("hasAuthority('ROLE_CADASTRAR_PLANO') and hasAuthority('SCOPE_write') and @acesso.podeAlterarPlano(#id)")
 	public void atualizarAtivo(@PathVariable Long id, @RequestBody Boolean ativo) {
 		planoTreinoService.atualizarAtivo(id, ativo);
 	}
@@ -72,6 +78,7 @@ public class PlanoTreinoController {
 	@DeleteMapping("/planos-treino/{id}")
 	@ResponseStatus(HttpStatus.NO_CONTENT)
 	@Operation(summary = "Exclui plano; sessões antigas ficam sem plano vinculado")
+	@PreAuthorize("hasAuthority('ROLE_REMOVER_PLANO') and hasAuthority('SCOPE_write') and @acesso.podeAlterarPlano(#id)")
 	public void excluir(@PathVariable Long id) {
 		planoTreinoService.excluir(id);
 	}

@@ -1,6 +1,10 @@
 spring:
   application:
     name: ironquest-api
+  profiles:
+    # Segurança (aula 02): oauth-security (padrão: OAuth 2 password flow + JWT) ou basic-security (HTTP Basic).
+    # Troque com SPRING_PROFILES_ACTIVE=basic-security ou -Dspring-boot.run.profiles=basic-security.
+    default: oauth-security
   config:
     # Configuração do Swagger/OpenAPI separada das configurações da API e do banco.
     import: classpath:openapi/swagger.yml
@@ -36,8 +40,29 @@ server:
 
 ironquest:
   cors:
-    # Frontend Angular (ng serve) em desenvolvimento.
+    # Frontend Angular (ng serve) em desenvolvimento. Várias origens: separe por vírgula.
     origens-permitidas: ${CORS_ORIGENS:http://localhost:4200}
+  seguranca:
+    # Cookie do refresh token com a flag Secure (só trafega em HTTPS). Ligue em produção.
+    enable-https: ${SEGURANCA_HTTPS:false}
+    jwt:
+      # Chave HMAC-SHA256 dos tokens (mínimo de 32 bytes). Em produção, defina JWT_CHAVE_SECRETA.
+      chave-secreta: ${JWT_CHAVE_SECRETA:ironquest-chave-de-desenvolvimento-troque-em-producao}
+      emissor: ironquest-api
+      validade-access-token: ${JWT_VALIDADE_ACCESS_TOKEN:30m}
+      validade-refresh-token: ${JWT_VALIDADE_REFRESH_TOKEN:24h}
+    # Clientes OAuth 2 (aula 04). O segredo é o hash BCrypt do client_secret (gere com GeradorDeSenha).
+    clientes:
+      # Frontend Angular: leitura e escrita. client_secret: @ngul@r0
+      - id: angular
+        segredo: "$2a$10$oV3eqUJxWA41jqST.okJ5.rrHeylqJ7fviMcXQ8r2B7.oQ75auraG"
+        escopos: read, write
+        grants: password, refresh_token
+      # Aplicativo móvel: somente leitura. client_secret: m0b1l30
+      - id: mobile
+        segredo: "$2a$10$J8.xEgDaZN.AnskSlmh74O6XMe24YlHC8Zz0oWuOrEh1QM.txwahi"
+        escopos: read
+        grants: password, refresh_token
   # Fuso usado para definir a data do treino (dataTreino) a partir do instante de início.
   fuso-horario: ${FUSO_HORARIO:America/Sao_Paulo}
   erros:

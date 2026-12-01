@@ -12,7 +12,7 @@
 
 	<groupId>br.edu.utfpr</groupId>
 	<artifactId>ironquest-api</artifactId>
-	<version>0.2.0-SNAPSHOT</version>
+	<version>0.3.0-SNAPSHOT</version>
 	<name>IronQuest API</name>
 	<description>API REST do IronQuest: RPG de progressão física baseado em treinos reais</description>
 
@@ -51,10 +51,14 @@
 			<scope>runtime</scope>
 		</dependency>
 
-		<!-- BCrypt para hash de senhas (Spring Security completo entra no checkpoint de autenticação) -->
+		<!-- Segurança (checkpoint 3): Spring Security, BCrypt e OAuth 2 Resource Server com JWT (Nimbus) -->
 		<dependency>
-			<groupId>org.springframework.security</groupId>
-			<artifactId>spring-security-crypto</artifactId>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-security</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-security-oauth2-resource-server</artifactId>
 		</dependency>
 
 		<!-- Documentação OpenAPI / Swagger UI -->
@@ -73,6 +77,11 @@
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-data-jpa-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-security-test</artifactId>
 			<scope>test</scope>
 		</dependency>
 		<dependency>

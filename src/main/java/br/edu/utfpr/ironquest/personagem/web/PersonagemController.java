@@ -2,6 +2,7 @@ package br.edu.utfpr.ironquest.personagem.web;
 
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -36,6 +37,7 @@ public class PersonagemController {
 	@PostMapping("/usuarios/{usuarioId}/personagem")
 	@ResponseStatus(HttpStatus.CREATED)
 	@Operation(summary = "Cria o personagem do usuário (um por usuário) com atributos iniciais")
+	@PreAuthorize("hasAuthority('ROLE_REGISTRAR_TREINO') and hasAuthority('SCOPE_write') and @acesso.podeAlterarJogador(#usuarioId)")
 	public PersonagemResponse criar(@PathVariable Long usuarioId, @Valid @RequestBody PersonagemRequest request,
 			HttpServletResponse response) {
 		PersonagemResponse criado = personagemService.criar(usuarioId, request);
@@ -44,17 +46,20 @@ public class PersonagemController {
 	}
 
 	@GetMapping("/usuarios/{usuarioId}/personagem")
+	@PreAuthorize("hasAuthority('ROLE_PESQUISAR_TREINO') and hasAuthority('SCOPE_read') and @acesso.podeVerJogador(#usuarioId)")
 	public PersonagemResponse buscarPorUsuario(@PathVariable Long usuarioId) {
 		return personagemService.buscarPorUsuario(usuarioId);
 	}
 
 	@GetMapping("/personagens/{id}")
+	@PreAuthorize("hasAuthority('ROLE_PESQUISAR_TREINO') and hasAuthority('SCOPE_read') and @acesso.podeVerPersonagem(#id)")
 	public PersonagemResponse buscar(@PathVariable Long id) {
 		return personagemService.buscar(id);
 	}
 
 	@PutMapping("/personagens/{id}")
 	@Operation(summary = "Atualiza nome e objetivos pessoais do personagem")
+	@PreAuthorize("hasAuthority('ROLE_REGISTRAR_TREINO') and hasAuthority('SCOPE_write') and @acesso.podeAlterarPersonagem(#id)")
 	public PersonagemResponse atualizar(@PathVariable Long id, @Valid @RequestBody PersonagemRequest request) {
 		return personagemService.atualizar(id, request);
 	}

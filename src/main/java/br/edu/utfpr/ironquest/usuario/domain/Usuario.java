@@ -1,8 +1,11 @@
 package br.edu.utfpr.ironquest.usuario.domain;
 
+import java.time.Instant;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
+import java.util.TreeSet;
+import java.util.stream.Collectors;
 
 import br.edu.utfpr.ironquest.shared.domain.EntidadeBase;
 import jakarta.persistence.Column;
@@ -28,6 +31,10 @@ public class Usuario extends EntidadeBase {
 
 	@Column(nullable = false)
 	private boolean ativo = true;
+
+	/** Logout: refresh tokens emitidos antes deste instante não renovam mais o acesso. */
+	@Column(name = "tokens_revogados_em")
+	private Instant tokensRevogadosEm;
 
 	@ManyToMany(fetch = FetchType.LAZY)
 	@JoinTable(name = "usuario_papel",
@@ -64,6 +71,19 @@ public class Usuario extends EntidadeBase {
 		}
 	}
 
+	/** Logout: invalida os refresh tokens emitidos até agora. */
+	public void revogarTokens() {
+		this.tokensRevogadosEm = agora();
+	}
+
+	/** Códigos das permissões de todos os papéis do usuário, sem repetição e em ordem alfabética. */
+	public Set<String> getCodigosPermissoes() {
+		return papeis.stream()
+				.flatMap(papel -> papel.getPermissoes().stream())
+				.map(Permissao::getCodigo)
+				.collect(Collectors.toCollection(TreeSet::new));
+	}
+
 	public boolean possuiPapel(NomePapel nomePapel) {
 		return papeis.stream().anyMatch(papel -> papel.getNome() == nomePapel);
 	}
@@ -82,6 +102,10 @@ public class Usuario extends EntidadeBase {
 
 	public boolean isAtivo() {
 		return ativo;
+	}
+
+	public Instant getTokensRevogadosEm() {
+		return tokensRevogadosEm;
 	}
 
 	public Set<Papel> getPapeis() {

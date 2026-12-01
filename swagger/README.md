@@ -27,8 +27,8 @@ Controllers + DTOs + configuração OpenAPI
 | Arquivo ou pasta | Origem | O que explicar na apresentação |
 |---|---|---|
 | [pom.xml](../pom.xml) | Escrito no projeto | A dependência `springdoc-openapi-starter-webmvc-ui` fornece o gerador e a interface Swagger UI. |
-| [OpenApiConfig.java](../src/main/java/br/edu/utfpr/ironquest/shared/openapi/OpenApiConfig.java) | Escrito no projeto | Classe de configuração em um pacote próprio, `shared.openapi`. Define título, versão e descrição da API. |
-| [openapi/swagger.yml](../src/main/resources/openapi/swagger.yml) | Escrito no projeto | Configura o endereço da documentação e a ordenação. É carregado pelo `spring.config.import` de `application.yml`. **Não é o contrato gerado**, apesar da extensão YAML. |
+| [OpenApiConfig.java](../src/main/java/br/edu/utfpr/ironquest/shared/openapi/OpenApiConfig.java) | Escrito no projeto | Classe de configuração em um pacote próprio, `shared.openapi`. Define título, versão, descrição e os esquemas de segurança (OAuth 2 password flow, Bearer JWT e HTTP Basic do cliente) usados pelo botão **Authorize**. |
+| [openapi/swagger.yml](../src/main/resources/openapi/swagger.yml) | Escrito no projeto | Configura o endereço da documentação, a ordenação e o `client_id` preenchido no login do Swagger UI. É carregado pelo `spring.config.import` de `application.yml`. **Não é o contrato gerado**, apesar da extensão YAML. |
 | `src/main/java/br/edu/utfpr/ironquest/*/web/*Controller.java` | Escrito no projeto | Os mapeamentos HTTP definem as rotas. `@Tag` agrupa endpoints e `@Operation` acrescenta descrições. |
 | `src/main/java/br/edu/utfpr/ironquest/*/web/dto/` | Escrito no projeto | Os records e suas validações descrevem os dados de entrada e saída. O springdoc usa essas informações nos schemas. |
 | [exportar.sh](exportar.sh) | Escrito no projeto | Baixa os dois formatos gerados pela aplicação para esta pasta. Requer Bash e curl. |
@@ -83,13 +83,15 @@ As anotações de documentação continuam junto dos endpoints e DTOs que descre
 
 Os arquivos exportados podem ser lidos sem iniciar a aplicação. Para usar **Try it out**, a API e o banco precisam estar em execução; as requisições usam os dados reais desse ambiente.
 
+Desde o checkpoint 3, a API exige token. Antes do **Try it out**, clique em **Authorize**, escolha `oauth2 (OAuth2, password)` e informe um usuário (ex.: `admin@ironquest.dev` / `admin123`), o `client_id` `angular` e o `client_secret` `@ngul@r0`. O Swagger UI chama `POST /oauth/token` e passa a enviar o access token nas requisições.
+
 ## Roteiro de apresentação
 
 1. **Mostre a dependência no `pom.xml`.** “Esta biblioteca gera a documentação a partir da API Spring Boot e fornece a página Swagger UI.”
 2. **Abra `OpenApiConfig.java` e `openapi/swagger.yml`.** Mostre onde são definidos o título, a versão e os endereços da documentação.
 3. **Abra o [UsuarioController](../src/main/java/br/edu/utfpr/ironquest/usuario/web/UsuarioController.java).** Relacione `@GetMapping`, `@PostMapping`, `@Tag` e `@Operation` aos endpoints exibidos na interface.
 4. **Abra o [CriarUsuarioRequest](../src/main/java/br/edu/utfpr/ironquest/usuario/web/dto/CriarUsuarioRequest.java).** Mostre como os campos do DTO e as validações aparecem no schema de entrada.
-5. **Abra a Swagger UI.** Expanda **Catálogo de treino → GET /api/grupos-musculares**, clique em **Try it out → Execute** e apresente a URL, o status HTTP 200 e o JSON retornado.
+5. **Abra a Swagger UI e faça login.** Clique em **Authorize** e use o fluxo password (veja acima). Depois expanda **Catálogo de treino → GET /api/grupos-musculares**, clique em **Try it out → Execute** e apresente a URL, o cabeçalho `Authorization: Bearer`, o status HTTP 200 e o JSON retornado. Sem login, a mesma chamada responde 401.
 6. **Mostre os schemas e a pesquisa.** Expanda `GET /api/sessoes-treino` para mostrar filtros, `page`, `size` e `sort`.
 7. **Abra `gerado/openapi.yaml`.** Localize `openapi` (versão da especificação), `info` (metadados da API), `paths` (rotas) e `components/schemas` (modelos). A versão em `info.version` é a versão da API, diferente da versão da especificação.
 8. **Explique a geração.** “Eu mantenho o código Java e as configurações; o springdoc gera o contrato OpenAPI. A Swagger UI apresenta esse contrato, e esta pasta guarda uma cópia exportada em JSON e YAML.”

@@ -1,13 +1,18 @@
 {
   "openapi" : "3.1.0",
   "info" : {
-    "description" : "RPG de progressão física baseado em treinos reais. Checkpoint 2: funcionalidades (validação, eventos, filtros e paginação).",
+    "description" : "RPG de progressão física baseado em treinos reais. Checkpoint 3: segurança com OAuth 2 (password flow), JWT, refresh token em cookie, CORS e permissões de acesso por papel. Use o botão Authorize: e-mail e senha de um usuário, client_id angular e client_secret @ngul@r0.",
     "title" : "IronQuest API",
-    "version" : "0.2.0"
+    "version" : "0.3.0"
   },
   "servers" : [ {
     "url" : "http://localhost:8080",
     "description" : "Generated server url"
+  } ],
+  "security" : [ {
+    "oauth2" : [ "read", "write" ]
+  }, {
+    "bearer-jwt" : [ ]
   } ],
   "tags" : [ {
     "description" : "Personagem RPG e objetivos pessoais do jogador",
@@ -24,6 +29,9 @@
   }, {
     "description" : "Registro e pesquisa de sessões, séries e recordes pessoais",
     "name" : "Sessões de treino"
+  }, {
+    "description" : "OAuth 2 (password flow) com JWT, refresh token em cookie e logout",
+    "name" : "Autenticação"
   }, {
     "description" : "Grupos musculares e exercícios",
     "name" : "Catálogo de treino"
@@ -890,6 +898,7 @@
     },
     "/api/sessoes-treino" : {
       "get" : {
+        "description" : "Sem usuarioId, um jogador vê apenas as próprias sessões; treinador e administrador veem todas.",
         "operationId" : "pesquisar",
         "parameters" : [ {
           "in" : "query",
@@ -1279,6 +1288,7 @@
         "tags" : [ "Usuários" ]
       },
       "post" : {
+        "description" : "Público: sem token, cria uma conta de JOGADOR. Informar outros papéis exige a permissão ROLE_CADASTRAR_USUARIO (administrador).",
         "operationId" : "criar",
         "requestBody" : {
           "content" : {
@@ -1302,6 +1312,7 @@
             "description" : "Created"
           }
         },
+        "security" : [ ],
         "summary" : "Cadastra usuário (senha armazenada com BCrypt)",
         "tags" : [ "Usuários" ]
       }
@@ -1736,6 +1747,68 @@
         },
         "summary" : "Inicia sessão de treino (uma em andamento por usuário ativo)",
         "tags" : [ "Sessões de treino" ]
+      }
+    },
+    "/oauth/token" : {
+      "post" : {
+        "description" : "grant_type=password com username e password, ou grant_type=refresh_token (o refresh token vai no cookie refreshToken). O refresh token é devolvido apenas no cookie HttpOnly.",
+        "operationId" : "emitir",
+        "requestBody" : {
+          "content" : {
+            "application/x-www-form-urlencoded" : {
+              "schema" : {
+                "type" : "object",
+                "properties" : {
+                  "grant_type" : {
+                    "type" : "string"
+                  },
+                  "password" : {
+                    "type" : "string"
+                  },
+                  "refresh_token" : {
+                    "type" : "string"
+                  },
+                  "scope" : {
+                    "type" : "string"
+                  },
+                  "username" : {
+                    "type" : "string"
+                  }
+                },
+                "required" : [ "grant_type" ]
+              }
+            }
+          }
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/TokenResponse"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "security" : [ {
+          "cliente-oauth" : [ ]
+        } ],
+        "summary" : "Emite ou renova o access token (cliente via HTTP Basic)",
+        "tags" : [ "Autenticação" ]
+      }
+    },
+    "/tokens/revoke" : {
+      "delete" : {
+        "operationId" : "revogar",
+        "responses" : {
+          "200" : {
+            "description" : "OK"
+          }
+        },
+        "summary" : "Logout: apaga o cookie do refresh token e revoga os refresh tokens já emitidos",
+        "tags" : [ "Autenticação" ]
       }
     }
   },
@@ -2630,6 +2703,30 @@
           }
         }
       },
+      "TokenResponse" : {
+        "type" : "object",
+        "properties" : {
+          "access_token" : {
+            "type" : "string"
+          },
+          "expires_in" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "jti" : {
+            "type" : "string"
+          },
+          "refresh_token" : {
+            "type" : "string"
+          },
+          "scope" : {
+            "type" : "string"
+          },
+          "token_type" : {
+            "type" : "string"
+          }
+        }
+      },
       "UsuarioResponse" : {
         "type" : "object",
         "properties" : {
@@ -2659,6 +2756,33 @@
             "uniqueItems" : true
           }
         }
+      }
+    },
+    "securitySchemes" : {
+      "bearer-jwt" : {
+        "bearerFormat" : "JWT",
+        "description" : "Access token obtido em /oauth/token",
+        "scheme" : "bearer",
+        "type" : "http"
+      },
+      "cliente-oauth" : {
+        "description" : "client_id e client_secret do cliente OAuth (ex.: angular / @ngul@r0)",
+        "scheme" : "basic",
+        "type" : "http"
+      },
+      "oauth2" : {
+        "description" : "Login pelo fluxo password: POST /oauth/token",
+        "flows" : {
+          "password" : {
+            "refreshUrl" : "/oauth/token",
+            "scopes" : {
+              "read" : "Consultar recursos (GET)",
+              "write" : "Criar, alterar e excluir recursos"
+            },
+            "tokenUrl" : "/oauth/token"
+          }
+        },
+        "type" : "oauth2"
       }
     }
   }

@@ -2,6 +2,7 @@ package br.edu.utfpr.ironquest.usuario.service;
 
 import java.util.List;
 import java.util.Locale;
+import java.util.Optional;
 import java.util.Set;
 
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -87,6 +88,22 @@ public class UsuarioService {
 	public void excluir(Long id) {
 		usuarioRepository.delete(buscarEntidade(id));
 		usuarioRepository.flush();
+	}
+
+	/** Login (aula 11): usuário com papéis e permissões carregados, buscado pelo e-mail. */
+	public Optional<Usuario> buscarParaAutenticacao(String email) {
+		return usuarioRepository.findByEmail(email);
+	}
+
+	/** Renovação do token: usuário com papéis e permissões carregados, buscado pelo id. */
+	public Optional<Usuario> buscarParaAutenticacao(Long id) {
+		return usuarioRepository.findComPermissoesById(id);
+	}
+
+	/** Logout (aula 14): os refresh tokens emitidos até agora deixam de renovar o acesso. */
+	@Transactional
+	public void revogarTokens(Long id) {
+		buscarEntidade(id).revogarTokens();
 	}
 
 	/** Ponto de acesso de outros módulos ao usuário. */

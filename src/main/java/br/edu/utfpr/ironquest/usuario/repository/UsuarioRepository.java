@@ -20,6 +20,13 @@ public interface UsuarioRepository extends JpaRepository<Usuario, Long> {
 	@EntityGraph(attributePaths = "papeis")
 	Optional<Usuario> findById(Long id);
 
+	/** Login: carrega papéis e permissões de uma vez para montar as authorities do token. */
+	@EntityGraph(attributePaths = { "papeis", "papeis.permissoes" })
+	Optional<Usuario> findByEmail(String email);
+
+	@EntityGraph(attributePaths = { "papeis", "papeis.permissoes" })
+	Optional<Usuario> findComPermissoesById(Long id);
+
 	boolean existsByEmail(String email);
 
 	boolean existsByEmailAndIdNot(String email, Long id);

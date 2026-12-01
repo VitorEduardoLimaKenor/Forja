@@ -1,6 +1,7 @@
 package br.edu.utfpr.ironquest.treino.service;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -8,6 +9,7 @@ import org.springframework.transaction.annotation.Transactional;
 import br.edu.utfpr.ironquest.shared.exception.RecursoNaoEncontradoException;
 import br.edu.utfpr.ironquest.shared.exception.RegraNegocioException;
 import br.edu.utfpr.ironquest.treino.domain.PlanoTreino;
+import br.edu.utfpr.ironquest.treino.domain.ResponsaveisPlano;
 import br.edu.utfpr.ironquest.treino.repository.PlanoTreinoRepository;
 import br.edu.utfpr.ironquest.treino.web.dto.PlanoTreinoDtos.ItemPlanoTreinoRequest;
 import br.edu.utfpr.ironquest.treino.web.dto.PlanoTreinoDtos.PlanoTreinoRequest;
@@ -36,6 +38,11 @@ public class PlanoTreinoService {
 		return planoTreinoRepository.findByUsuarioIdOrderByNomeAsc(usuarioId).stream()
 				.map(PlanoTreinoResponse::de)
 				.toList();
+	}
+
+	/** Dono e autor do plano (controle de acesso); vazio se o plano não existe. */
+	public Optional<ResponsaveisPlano> buscarResponsaveis(Long planoId) {
+		return planoTreinoRepository.findResponsaveisById(planoId);
 	}
 
 	public PlanoTreinoResponse buscar(Long id) {
