@@ -1,0 +1,94 @@
+<div class="pagina">
+  <div class="cabecalho-pagina">
+    <div>
+      <h1>Treinos</h1>
+      <p>Pesquise as sessões registradas e abra uma para ver as séries.</p>
+    </div>
+    @if (podeRegistrar()) {
+      <p-button label="Novo treino" icon="pi pi-plus" routerLink="/sessoes/nova" />
+    }
+  </div>
+
+  <form class="painel formulario" (ngSubmit)="pesquisar()">
+    @if (acompanhaJogadores()) {
+      <div class="campo col-4">
+        <label for="usuario">Jogador</label>
+        <p-select inputId="usuario" name="usuario" [(ngModel)]="filtro.usuarioId" [options]="listaUsuarios()" optionLabel="nome"
+          optionValue="id" [showClear]="true" [filter]="true" placeholder="Todos" />
+      </div>
+    }
+    <div class="campo col-4">
+      <label for="status">Status</label>
+      <p-select inputId="status" name="status" [(ngModel)]="filtro.status" [options]="opcoesStatus" [showClear]="true" placeholder="Todos" />
+    </div>
+    <div class="campo col-4">
+      <label for="exercicio">Com o exercício</label>
+      <p-select inputId="exercicio" name="exercicio" [(ngModel)]="filtro.exercicioId" [options]="exercicios()" optionLabel="nome"
+        optionValue="id" [filter]="true" [showClear]="true" placeholder="Qualquer" />
+    </div>
+    @if (!acompanhaJogadores()) {
+      <div class="campo col-4">
+        <label for="plano">Plano</label>
+        <p-select inputId="plano" name="plano" [(ngModel)]="filtro.planoTreinoId" [options]="listaPlanos()" optionLabel="nome"
+          optionValue="id" [showClear]="true" placeholder="Qualquer" />
+      </div>
+    }
+    <div class="campo col-3">
+      <label for="de">Data de</label>
+      <p-datepicker inputId="de" name="de" [(ngModel)]="filtro.dataTreinoDe" dateFormat="dd/mm/yy" [showIcon]="true" />
+    </div>
+    <div class="campo col-3">
+      <label for="ate">até</label>
+      <p-datepicker inputId="ate" name="ate" [(ngModel)]="filtro.dataTreinoAte" dateFormat="dd/mm/yy" [showIcon]="true" />
+    </div>
+    <div class="campo col-6">
+      <label for="observacoes">Observações</label>
+      <input pInputText id="observacoes" name="observacoes" [(ngModel)]="filtro.observacoes" placeholder="Ex.: pernas" />
+    </div>
+    <div class="campo acoes acoes-fim">
+      <p-button label="Limpar" severity="secondary" (onClick)="limpar()" />
+      <p-button type="submit" label="Pesquisar" icon="pi pi-search" />
+    </div>
+  </form>
+
+  <p-table class="painel tabela" [value]="resultado()" [lazy]="true" [paginator]="true" [rows]="filtro.itensPorPagina"
+    [rowsPerPageOptions]="[5, 10, 20, 50]" [totalRecords]="total()" [loading]="carregando()" (onLazyLoad)="aoMudarPagina($event)"
+    currentPageReportTemplate="{first} a {last} de {totalRecords}" [showCurrentPageReport]="true">
+    <ng-template #header>
+      <tr>
+        <th pSortableColumn="dataTreino">Data <p-sortIcon field="dataTreino" /></th>
+        @if (acompanhaJogadores()) {
+          <th>Jogador</th>
+        }
+        <th>Plano</th>
+        <th>Status</th>
+        <th pSortableColumn="volumeTotalKg" class="numero">Volume <p-sortIcon field="volumeTotalKg" /></th>
+        <th style="width: 8rem"></th>
+      </tr>
+    </ng-template>
+    <ng-template #body let-sessao>
+      <tr>
+        <td>{{ sessao.dataTreino | date: 'dd/MM/yyyy' }} <small class="texto-suave">{{ sessao.iniciadaEm | date: 'HH:mm' }}</small></td>
+        @if (acompanhaJogadores()) {
+          <td>{{ sessao.usuario.nome }}</td>
+        }
+        <td>{{ sessao.planoTreino?.nome ?? 'Livre' }}</td>
+        <td><p-tag [value]="status[sessao.status].rotulo" [severity]="severidade(sessao.status)" /></td>
+        <td class="numero">{{ sessao.volumeTotalKg | number: '1.0-2' }} kg</td>
+        <td>
+          <div class="acoes">
+            <p-button icon="pi pi-eye" [rounded]="true" [text]="true" pTooltip="Abrir" [routerLink]="['/sessoes', sessao.id]" />
+            @if (podeRegistrar() && sessao.status !== 'FINALIZADA') {
+              <p-button icon="pi pi-trash" [rounded]="true" [text]="true" severity="danger" pTooltip="Excluir" (onClick)="confirmarExclusao(sessao)" />
+            }
+          </div>
+        </td>
+      </tr>
+    </ng-template>
+    <ng-template #emptymessage>
+      <tr>
+        <td colspan="6" class="vazio"><img [src]="arteVazio" alt="" />Nenhum treino encontrado.</td>
+      </tr>
+    </ng-template>
+  </p-table>
+</div>

@@ -1,0 +1,32 @@
+<div class="tela-login">
+  <div class="arte" aria-hidden="true"></div>
+  <section class="cartao">
+    <img src="arte/logo.svg" alt="Forja" class="logo" />
+    <p class="slogan">Cada série forja o seu herói.</p>
+
+    <form [formGroup]="form" (ngSubmit)="entrar()" class="formulario">
+      <div class="campo">
+        <label for="email">E-mail</label>
+        <input pInputText id="email" type="email" formControlName="email" autocomplete="username" placeholder="voce@exemplo.com" />
+        @if (form.controls.email.touched && form.controls.email.invalid) {
+          <small class="erro">Informe um e-mail válido.</small>
+        }
+      </div>
+      <div class="campo">
+        <label for="senha">Senha</label>
+        <p-password inputId="senha" formControlName="senha" [feedback]="false" [toggleMask]="true" autocomplete="current-password" />
+        @if (form.controls.senha.touched && form.controls.senha.invalid) {
+          <small class="erro">Informe a senha.</small>
+        }
+      </div>
+      @if (falha()) {
+        <p-message severity="error" class="campo">{{ falha() }}</p-message>
+      }
+      <div class="campo">
+        <p-button type="submit" label="Entrar na forja" icon="pi pi-sign-in" [loading]="enviando()" styleClass="w-full" />
+      </div>
+    </form>
+
+    <p class="rodape">Ainda não tem conta? <a routerLink="/cadastro">Crie o seu herói</a></p>
+  </section>
+</div>

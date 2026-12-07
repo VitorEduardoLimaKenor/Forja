@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Classe Titã de Bronze">
+  <title>Titã de Bronze — Hipertrofia</title>
+  <defs>
+    <clipPath id="ch-clip">
+      <circle cx="256" cy="256" r="230"/>
+    </clipPath>
+    <radialGradient id="ch-bg" cx="50%" cy="38%" r="60%">
+      <stop offset="0%" stop-color="#382515"/>
+      <stop offset="55%" stop-color="#1E1A17"/>
+      <stop offset="100%" stop-color="#14110F"/>
+    </radialGradient>
+    <radialGradient id="ch-aura" cx="50%" cy="44%" r="48%">
+      <stop offset="0%" stop-color="#F5B83D" stop-opacity="0.34"/>
+      <stop offset="60%" stop-color="#F26B1D" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#14110F" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ch-ring" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE08A"/>
+      <stop offset="50%" stop-color="#F5B83D"/>
+      <stop offset="100%" stop-color="#A8550C"/>
+    </linearGradient>
+    <linearGradient id="ch-bronze" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE294"/>
+      <stop offset="32%" stop-color="#E5A235"/>
+      <stop offset="72%" stop-color="#A65E18"/>
+      <stop offset="100%" stop-color="#592E0B"/>
+    </linearGradient>
+    <linearGradient id="ch-bronze-dark" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#C98026"/>
+      <stop offset="60%" stop-color="#7D4310"/>
+      <stop offset="100%" stop-color="#3E2008"/>
+    </linearGradient>
+    <linearGradient id="ch-skin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E6A97B"/>
+      <stop offset="52%" stop-color="#BC7748"/>
+      <stop offset="100%" stop-color="#784220"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Dark Circular Medallion Backdrop -->
+  <circle cx="256" cy="256" r="244" fill="#14110F" stroke="url(#ch-ring)" stroke-width="8"/>
+  <circle cx="256" cy="256" r="232" fill="url(#ch-bg)" stroke="#4A3520" stroke-width="2"/>
+
+  <!-- Clipped Hero Bust Portrait -->
+  <g clip-path="url(#ch-clip)">
+    <circle cx="256" cy="256" r="230" fill="url(#ch-aura)"/>
+
+    <!-- Subtle radiant bronze sunburst rays behind titan -->
+    <g stroke="#F5B83D" stroke-opacity="0.14" stroke-width="3">
+      <line x1="256" y1="220" x2="256" y2="28"/>
+      <line x1="256" y1="220" x2="115" y2="80"/>
+      <line x1="256" y1="220" x2="397" y2="80"/>
+      <line x1="256" y1="220" x2="50" y2="190"/>
+      <line x1="256" y1="220" x2="462" y2="190"/>
+    </g>
+
+    <!-- Massively Muscled Titan Torso & Sculpted Bronze Armor -->
+    <g stroke="#14110F" stroke-width="5" stroke-linejoin="round">
+      <!-- Broad muscular trapezius & sculpted chest base -->
+      <path d="M68 494 L98 344 C118 292 178 264 256 264 C334 264 394 292 414 344 L444 494 Z" fill="url(#ch-skin)"/>
+
+      <!-- Muscular chest definition (clean heroic stylized planes) -->
+      <path d="M168 354 C194 378 232 380 252 368 M344 354 C318 378 280 380 260 368" fill="none" stroke="#6E3B1C" stroke-width="5" stroke-linecap="round"/>
+      <path d="M256 322 L256 440" fill="none" stroke="#6E3B1C" stroke-width="4" stroke-linecap="round"/>
+      <!-- Warm specular light on upper chest muscles -->
+      <path d="M174 328 Q212 316 244 330" fill="none" stroke="#F5B83D" stroke-width="3.5" stroke-linecap="round" stroke-opacity="0.55"/>
+      <path d="M338 328 Q300 316 268 330" fill="none" stroke="#F5B83D" stroke-width="3.5" stroke-linecap="round" stroke-opacity="0.55"/>
+
+      <!-- Sculpted Gleaming Bronze Gladiator Chestplate / Half-Cuirass & Harness -->
+      <path d="M150 494 L164 392 C192 410 226 416 256 416 C286 416 320 410 348 392 L362 494 Z" fill="url(#ch-bronze-dark)"/>
+      <!-- Heavy diagonal leather & bronze harness strap -->
+      <path d="M142 298 L178 284 L364 468 L334 494 Z" fill="#462614"/>
+      <path d="M156 296 L346 476" fill="none" stroke="#F5B83D" stroke-width="4" stroke-dasharray="14 10"/>
+      <!-- Glowing Bronze Medallion Clasp on chest -->
+      <circle cx="256" cy="396" r="30" fill="url(#ch-bronze)"/>
+      <circle cx="256" cy="396" r="18" fill="#1E1A17" stroke="#F5B83D" stroke-width="3"/>
+      <polygon points="256,383 267,396 256,409 245,396" fill="#F26B1D"/>
+
+      <!-- Colossal Layered Sculpted Bronze Pauldrons (Left & Right) -->
+      <!-- Left pauldron -->
+      <path d="M44 452 C42 356 96 286 184 274 L196 340 C140 352 104 398 94 462 Z" fill="url(#ch-bronze)"/>
+      <path d="M62 390 C78 338 122 302 184 294" fill="none" stroke="#FFF2C6" stroke-width="4.5" stroke-linecap="round" stroke-opacity="0.75"/>
+      <path d="M54 434 C72 384 114 352 174 342" fill="none" stroke="#592E0B" stroke-width="5"/>
+      <!-- Right pauldron -->
+      <path d="M468 452 C470 356 416 286 328 274 L316 340 C372 352 408 398 418 462 Z" fill="url(#ch-bronze)"/>
+      <path d="M450 390 C434 338 390 302 328 294" fill="none" stroke="#F26B1D" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M458 434 C440 384 398 352 338 342" fill="none" stroke="#592E0B" stroke-width="5"/>
+      <!-- Bronze gorget collar -->
+      <path d="M188 282 Q256 322 324 282 L314 316 Q256 348 198 316 Z" fill="url(#ch-bronze)"/>
+    </g>
+
+    <!-- Heroic Neck & Chiseled Titan Head with Bronze Crest Crown -->
+    <g stroke="#14110F" stroke-width="4.5" stroke-linejoin="round">
+      <!-- Powerful muscular neck -->
+      <path d="M214 244 L298 244 L310 302 Q256 324 202 302 Z" fill="url(#ch-skin)"/>
+      <!-- Chiseled heroic face -->
+      <path d="M194 156 C194 118 220 98 256 98 C292 98 318 118 318 156 L314 228 C312 256 286 284 256 286 C226 284 200 256 198 228 Z" fill="url(#ch-skin)"/>
+      <!-- Jawline shadow & golden rim light -->
+      <path d="M312 168 L308 226 C305 248 284 274 260 278" fill="none" stroke="#F5B83D" stroke-width="4.5" stroke-linecap="round" stroke-opacity="0.8"/>
+
+      <!-- Swept heroic dark hair -->
+      <path d="M188 168 C184 118 214 82 256 80 C298 82 328 118 324 168 C310 144 290 132 256 132 C222 132 202 144 188 168 Z" fill="#231D1A"/>
+
+      <!-- Gleaming Sculpted Bronze Titan Helm-Circlet & Winged Brow Crest -->
+      <path d="M184 156 L194 126 L256 112 L318 126 L328 156 L316 172 L256 154 L196 172 Z" fill="url(#ch-bronze)"/>
+      <!-- Center bronze crest plume -->
+      <path d="M242 126 L256 66 L270 126 Z" fill="url(#ch-bronze)"/>
+      <path d="M250 118 L256 82 L262 118 Z" fill="#F26B1D" stroke="none"/>
+      <!-- Cheek-guard bronze flares -->
+      <path d="M188 166 L202 168 L206 232 L192 222 Z" fill="url(#ch-bronze-dark)"/>
+      <path d="M324 166 L310 168 L306 232 L320 222 Z" fill="url(#ch-bronze-dark)"/>
+
+      <!-- Confident stoic eyes & sculpted features -->
+      <path d="M214 190 L244 196 M298 190 L268 196" stroke="#231D1A" stroke-width="6" stroke-linecap="round"/>
+      <ellipse cx="230" cy="204" rx="9" ry="5.5" fill="#1E1A17" stroke="none"/>
+      <ellipse cx="282" cy="204" rx="9" ry="5.5" fill="#1E1A17" stroke="none"/>
+      <circle cx="231" cy="203" r="3" fill="#F5B83D" stroke="none"/>
+      <circle cx="283" cy="203" r="3" fill="#F5B83D" stroke="none"/>
+      <path d="M256 196 L252 228 L262 230" fill="none" stroke="#7A4423" stroke-width="3.8" stroke-linecap="round"/>
+      <!-- Confident calm mouth -->
+      <path d="M236 250 Q256 256 276 250" fill="none" stroke="#6B381B" stroke-width="4.5" stroke-linecap="round"/>
+    </g>
+
+    <!-- Floating golden embers -->
+    <path d="M114 148 L117 157 L126 160 L117 163 L114 172 L111 163 L102 160 L111 157 Z" fill="#F5B83D"/>
+    <path d="M398 158 L401 166 L409 169 L401 172 L398 180 L395 172 L387 169 L395 166 Z" fill="#F26B1D"/>
+    <circle cx="384" cy="238" r="3.5" fill="#F5B83D"/>
+    <circle cx="132" cy="224" r="3" fill="#F26B1D"/>
+  </g>
+
+  <!-- Outer medallion rivets -->
+  <circle cx="256" cy="12" r="5" fill="#F5B83D"/>
+  <circle cx="256" cy="500" r="5" fill="#F5B83D"/>
+  <circle cx="12" cy="256" r="5" fill="#F5B83D"/>
+  <circle cx="500" cy="256" r="5" fill="#F5B83D"/>
+</svg>

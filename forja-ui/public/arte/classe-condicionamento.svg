@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Classe Monge da Chama">
+  <title>Monge da Chama — Condicionamento</title>
+  <defs>
+    <clipPath id="cc-clip">
+      <circle cx="256" cy="256" r="230"/>
+    </clipPath>
+    <radialGradient id="cc-bg" cx="50%" cy="46%" r="60%">
+      <stop offset="0%" stop-color="#3B1E10"/>
+      <stop offset="55%" stop-color="#1E1A17"/>
+      <stop offset="100%" stop-color="#14110F"/>
+    </radialGradient>
+    <radialGradient id="cc-flame-glow" cx="50%" cy="68%" r="48%">
+      <stop offset="0%" stop-color="#F5B83D" stop-opacity="0.45"/>
+      <stop offset="50%" stop-color="#F26B1D" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#14110F" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cc-ring" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F26B1D"/>
+      <stop offset="50%" stop-color="#F5B83D"/>
+      <stop offset="100%" stop-color="#F26B1D"/>
+    </linearGradient>
+    <linearGradient id="cc-flame" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#FFF2C6"/>
+      <stop offset="40%" stop-color="#F5B83D"/>
+      <stop offset="80%" stop-color="#F26B1D"/>
+      <stop offset="100%" stop-color="#B02C05"/>
+    </linearGradient>
+    <linearGradient id="cc-skin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E8B892"/>
+      <stop offset="55%" stop-color="#C98D64"/>
+      <stop offset="100%" stop-color="#8A5433"/>
+    </linearGradient>
+    <linearGradient id="cc-wrap" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F3EDE7"/>
+      <stop offset="65%" stop-color="#C8C0B7"/>
+      <stop offset="100%" stop-color="#8B847D"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Dark Circular Medallion Backdrop -->
+  <circle cx="256" cy="256" r="244" fill="#14110F" stroke="url(#cc-ring)" stroke-width="8"/>
+  <circle cx="256" cy="256" r="232" fill="url(#cc-bg)" stroke="#4A2B18" stroke-width="2"/>
+
+  <!-- Clipped Hero Bust Portrait -->
+  <g clip-path="url(#cc-clip)">
+    <circle cx="256" cy="256" r="230" fill="url(#cc-flame-glow)"/>
+
+    <!-- Swirling Dynamic Flame Aura Behind the Monk -->
+    <path d="M126 364 C96 292 126 210 174 164 C162 206 178 232 194 244 C198 176 232 108 268 72 C288 124 316 176 312 232 C336 208 352 178 356 146 C394 198 408 286 376 364 Z" fill="#F26B1D" fill-opacity="0.28"/>
+
+    <!-- Flowing Ember Headband Tails trailing dynamically -->
+    <g stroke="#14110F" stroke-width="4" stroke-linejoin="round">
+      <path d="M312 152 C354 146 392 162 426 196 C392 194 360 184 310 172 Z" fill="#F26B1D"/>
+      <path d="M312 166 C348 178 378 206 400 242 C368 228 344 206 306 184 Z" fill="#C9460E"/>
+    </g>
+
+    <!-- Agile Athletic Monk Torso & Sleeveless Martial Tunic -->
+    <g stroke="#14110F" stroke-width="4.8" stroke-linejoin="round">
+      <!-- Lean athletic shoulders & upper arms -->
+      <path d="M108 494 L126 346 C142 296 186 276 256 276 C326 276 370 296 386 346 L404 494 Z" fill="url(#cc-skin)"/>
+      <!-- Dark charcoal sleeveless martial gi / tunic with molten-gold trim -->
+      <path d="M168 286 L256 352 L344 286 L362 494 L150 494 Z" fill="#221E1C"/>
+      <!-- Crossed gold-trimmed V-lapels -->
+      <path d="M166 286 L266 376 L246 396 L154 310 Z" fill="#2E2926" stroke="#F5B83D" stroke-width="3.5"/>
+      <path d="M346 286 L246 376 L266 396 L358 310 Z" fill="#2E2926" stroke="#F5B83D" stroke-width="3.5"/>
+      <!-- Flame sash belt -->
+      <rect x="158" y="424" width="196" height="32" rx="4" fill="#F26B1D"/>
+      <line x1="164" y1="440" x2="348" y2="440" stroke="#F5B83D" stroke-width="4"/>
+    </g>
+
+    <!-- Focused Agile Head & Flame Headband -->
+    <g stroke="#14110F" stroke-width="4.5" stroke-linejoin="round">
+      <!-- Lean neck -->
+      <path d="M224 246 L288 246 L296 298 Q256 318 216 298 Z" fill="url(#cc-skin)"/>
+      <!-- Head silhouette -->
+      <path d="M200 156 C200 118 224 100 256 100 C288 100 312 118 312 156 L308 224 C306 252 284 276 256 278 C228 276 206 252 204 224 Z" fill="url(#cc-skin)"/>
+      <!-- Spiky swept dark martial hair -->
+      <path d="M194 156 C190 116 214 82 256 80 C298 82 322 116 318 156 L310 144 C290 132 222 132 202 144 Z" fill="#1D1917"/>
+      <path d="M222 92 L240 66 L254 88 L272 68 L286 92 Z" fill="#1D1917"/>
+
+      <!-- Ember-Orange Martial Headband with Golden Flame Emblem -->
+      <path d="M196 148 Q256 136 316 148 L314 170 Q256 158 198 170 Z" fill="#F26B1D"/>
+      <path d="M256 142 C256 142 264 150 264 156 C264 161 260 165 256 165 C252 165 248 161 248 156 C248 150 256 142 256 142 Z" fill="#F5B83D" stroke="#14110F" stroke-width="2.5"/>
+
+      <!-- Sharp intense eyes & focused expression -->
+      <path d="M214 190 L244 196 M298 190 L268 196" stroke="#1D1917" stroke-width="5.5" stroke-linecap="round"/>
+      <ellipse cx="230" cy="202" rx="9" ry="5" fill="#1D1917" stroke="none"/>
+      <ellipse cx="282" cy="202" rx="9" ry="5" fill="#1D1917" stroke="none"/>
+      <circle cx="231" cy="201" r="2.8" fill="#F5B83D" stroke="none"/>
+      <circle cx="283" cy="201" r="2.8" fill="#F5B83D" stroke="none"/>
+      <path d="M256 196 L253 222 L261 224" fill="none" stroke="#854E2F" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M240 244 Q256 248 272 244" fill="none" stroke="#784225" stroke-width="4" stroke-linecap="round"/>
+    </g>
+
+    <!-- === RAISED FIGHTING FISTS WRAPPED IN CLOTH HAND WRAPS & WREATHED IN FLAMES === -->
+    <!-- Blazing Flames Swirling Behind & Around Both Raised Fists -->
+    <g>
+      <!-- Left fist flame aura -->
+      <path d="M98 378 C78 332 94 276 128 242 C122 268 134 282 146 286 C144 252 164 222 184 206 C196 242 208 282 196 334 C188 366 164 390 132 392 Z" fill="url(#cc-flame)"/>
+      <!-- Right fist flame aura -->
+      <path d="M414 378 C434 332 418 276 384 242 C390 268 378 282 366 286 C368 252 348 222 328 206 C316 242 304 282 316 334 C324 366 348 390 380 392 Z" fill="url(#cc-flame)"/>
+    </g>
+
+    <!-- Left Raised Wrapped Forearm & Fist -->
+    <g stroke="#14110F" stroke-width="4.5" stroke-linejoin="round">
+      <!-- Forearm wrapped in cloth bandages -->
+      <path d="M126 392 L182 380 L198 494 L120 494 Z" fill="url(#cc-wrap)"/>
+      <!-- Bandage wrap criss-cross folds -->
+      <path d="M126 418 L186 404 M124 446 L190 432 M122 474 L194 460" stroke="#7A736C" stroke-width="3.5"/>
+      <!-- Clenched wrapped fist -->
+      <path d="M116 320 C116 300 130 288 150 288 L184 288 C202 288 214 300 214 318 L212 368 C212 386 198 398 180 398 L144 398 C126 398 116 386 116 368 Z" fill="url(#cc-wrap)"/>
+      <!-- Cloth wrap tape bands across knuckles -->
+      <path d="M118 332 L212 322 M118 360 L210 350" stroke="#8A827A" stroke-width="3.5"/>
+      <path d="M142 290 L142 326 M166 290 L166 326 M190 290 L190 326" stroke="#5A544E" stroke-width="3.5"/>
+      <!-- Thumb lock -->
+      <path d="M150 352 L198 352 C208 352 214 358 214 368 C214 378 206 384 196 384 L162 384" fill="#F3EDE7"/>
+      <!-- Loose fluttering wrap tail -->
+      <path d="M124 392 C98 408 82 432 76 454 C96 446 112 432 128 416 Z" fill="#F3EDE7"/>
+    </g>
+
+    <!-- Right Raised Wrapped Forearm & Fist -->
+    <g stroke="#14110F" stroke-width="4.5" stroke-linejoin="round">
+      <!-- Forearm wrapped in cloth bandages -->
+      <path d="M386 392 L330 380 L314 494 L392 494 Z" fill="url(#cc-wrap)"/>
+      <path d="M386 418 L326 404 M388 446 L322 432 M390 474 L318 460" stroke="#7A736C" stroke-width="3.5"/>
+      <!-- Clenched wrapped fist -->
+      <path d="M396 320 C396 300 382 288 362 288 L328 288 C310 288 298 300 298 318 L300 368 C300 386 314 398 332 398 L368 398 C386 398 396 386 396 368 Z" fill="url(#cc-wrap)"/>
+      <path d="M394 332 L300 322 M394 360 L302 350" stroke="#8A827A" stroke-width="3.5"/>
+      <path d="M370 290 L370 326 M346 290 L346 326 M322 290 L322 326" stroke="#5A544E" stroke-width="3.5"/>
+      <path d="M362 352 L314 352 C304 352 298 358 298 368 C298 378 306 384 316 384 L350 384" fill="#F3EDE7"/>
+      <path d="M388 392 C414 408 430 432 436 454 C416 446 400 432 384 416 Z" fill="#F3EDE7"/>
+    </g>
+
+    <!-- Foreground flame licks & bright sparks leaping off knuckles -->
+    <path d="M126 286 C132 264 150 250 156 232 C164 252 174 268 170 286 Z" fill="#FFF2C6" fill-opacity="0.85"/>
+    <path d="M386 286 C380 264 362 250 356 232 C348 252 338 268 342 286 Z" fill="#FFF2C6" fill-opacity="0.85"/>
+    <path d="M108 214 L111 223 L120 226 L111 229 L108 238 L105 229 L96 226 L105 223 Z" fill="#F5B83D"/>
+    <path d="M402 222 L405 230 L413 233 L405 236 L402 244 L399 236 L391 233 L399 230 Z" fill="#F5B83D"/>
+    <circle cx="174" cy="176" r="3.8" fill="#F26B1D"/>
+    <circle cx="338" cy="172" r="3.8" fill="#F26B1D"/>
+  </g>
+
+  <!-- Outer medallion rivets -->
+  <circle cx="256" cy="12" r="5" fill="#F26B1D"/>
+  <circle cx="256" cy="500" r="5" fill="#F26B1D"/>
+  <circle cx="12" cy="256" r="5" fill="#F5B83D"/>
+  <circle cx="500" cy="256" r="5" fill="#F5B83D"/>
+</svg>

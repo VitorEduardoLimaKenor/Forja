@@ -1,0 +1,36 @@
+.barra {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; align-items: center; gap: 0.75rem;
+  height: 60px; padding: 0 1rem;
+  background: rgba(20, 17, 15, 0.92);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--forja-borda);
+}
+.marca img { height: 36px; display: block; }
+.espaco { flex: 1; }
+.usuario { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.15; }
+.usuario .nome { font-weight: 600; }
+.usuario .papel { font-size: 0.75rem; color: var(--forja-ouro); text-transform: uppercase; letter-spacing: 0.08em; }
+
+.corpo { display: grid; grid-template-columns: 250px 1fr; min-height: calc(100vh - 60px); transition: grid-template-columns 0.2s; }
+.corpo.menu-fechado { grid-template-columns: 0 1fr; }
+.menu {
+  overflow: hidden; border-right: 1px solid var(--forja-borda); background: var(--forja-carvao-2);
+  padding: 1rem 0.5rem; display: flex; flex-direction: column; gap: 0.25rem;
+}
+.menu-fechado .menu { padding: 0; border: 0; }
+.menu a {
+  display: flex; align-items: center; gap: 0.75rem; white-space: nowrap;
+  padding: 0.7rem 0.9rem; border-radius: 10px; color: var(--forja-texto-suave); text-decoration: none; font-weight: 500;
+}
+.menu a:hover { background: var(--forja-carvao-3); color: var(--forja-texto); }
+.menu a.ativo { background: rgba(242, 107, 29, 0.15); color: var(--forja-brasa); }
+.menu a.ativo i { color: var(--forja-brasa); }
+.conteudo { min-width: 0; }
+
+@media (max-width: 900px) {
+  .corpo, .corpo.menu-fechado { grid-template-columns: 1fr; }
+  .menu { position: fixed; top: 60px; left: 0; bottom: 0; width: 260px; z-index: 15; box-shadow: 0 0 40px rgba(0,0,0,0.6); }
+  .menu-fechado .menu { display: none; }
+  .usuario { display: none; }
+}

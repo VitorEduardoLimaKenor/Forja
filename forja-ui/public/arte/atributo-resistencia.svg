@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-label="Atributo Resistência">
+  <title>Resistência</title>
+  <defs>
+    <linearGradient id="res-steel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D0D7DF"/>
+      <stop offset="45%" stop-color="#9AA3AD"/>
+      <stop offset="100%" stop-color="#535B64"/>
+    </linearGradient>
+    <linearGradient id="res-gold" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFD470"/>
+      <stop offset="55%" stop-color="#F5B83D"/>
+      <stop offset="100%" stop-color="#C96D12"/>
+    </linearGradient>
+    <linearGradient id="res-heart" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F5B83D"/>
+      <stop offset="45%" stop-color="#F26B1D"/>
+      <stop offset="100%" stop-color="#B83509"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer forged steel heater shield -->
+  <path d="M24 4 L40 10 L40 23.5 C40 33.8 33.2 40.4 24 44 C14.8 40.4 8 33.8 8 23.5 L8 10 Z" fill="url(#res-steel)" stroke="#14110F" stroke-width="1.6" stroke-linejoin="round"/>
+
+  <!-- Inner dark forge shield face with molten gold rim -->
+  <path d="M24 8 L36.2 12.6 L36.2 23.2 C36.2 31.4 30.9 36.8 24 39.8 C17.1 36.8 11.8 31.4 11.8 23.2 L11.8 12.6 Z" fill="#1E1A17" stroke="url(#res-gold)" stroke-width="1.8" stroke-linejoin="round"/>
+
+  <!-- Shield rivets -->
+  <circle cx="24" cy="6.2" r="1.1" fill="#F5B83D"/>
+  <circle cx="10.2" cy="11.4" r="1" fill="#14110F"/>
+  <circle cx="37.8" cy="11.4" r="1" fill="#14110F"/>
+
+  <!-- Glowing ember heart centered inside shield -->
+  <path d="M24 33.2 C24 33.2 15.2 27.4 15.2 21.2 C15.2 17.9 17.7 15.5 20.6 15.5 C22.3 15.5 23.4 16.4 24 17.6 C24.6 16.4 25.7 15.5 27.4 15.5 C30.3 15.5 32.8 17.9 32.8 21.2 C32.8 27.4 24 33.2 24 33.2 Z" fill="url(#res-heart)" stroke="#14110F" stroke-width="1.2" stroke-linejoin="round"/>
+
+  <!-- Vital pulse / specular highlight on heart -->
+  <path d="M18.2 22.8 L21 22.8 L22.4 19.6 L24.6 25.8 L26.2 22.2 L29.8 22.2" fill="none" stroke="#F3EDE7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

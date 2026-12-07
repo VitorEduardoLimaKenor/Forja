@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Classe Andarilho Incansável">
+  <title>Andarilho Incansável — Resistência</title>
+  <defs>
+    <clipPath id="cr-clip">
+      <circle cx="256" cy="256" r="230"/>
+    </clipPath>
+    <radialGradient id="cr-bg" cx="50%" cy="42%" r="60%">
+      <stop offset="0%" stop-color="#292524"/>
+      <stop offset="55%" stop-color="#1E1A17"/>
+      <stop offset="100%" stop-color="#14110F"/>
+    </radialGradient>
+    <radialGradient id="cr-glow" cx="30%" cy="62%" r="44%">
+      <stop offset="0%" stop-color="#F26B1D" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#F5B83D" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#14110F" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cr-ring" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9AA3AD"/>
+      <stop offset="50%" stop-color="#F26B1D"/>
+      <stop offset="100%" stop-color="#F5B83D"/>
+    </linearGradient>
+    <linearGradient id="cr-cloak" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4A4440"/>
+      <stop offset="48%" stop-color="#2D2926"/>
+      <stop offset="100%" stop-color="#181513"/>
+    </linearGradient>
+    <linearGradient id="cr-steel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#C4CCD4"/>
+      <stop offset="50%" stop-color="#7D8690"/>
+      <stop offset="100%" stop-color="#3A4047"/>
+    </linearGradient>
+    <linearGradient id="cr-rope" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F5C97B"/>
+      <stop offset="55%" stop-color="#C98F42"/>
+      <stop offset="100%" stop-color="#7A4E1A"/>
+    </linearGradient>
+    <linearGradient id="cr-skin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D9A37E"/>
+      <stop offset="100%" stop-color="#8C583B"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Dark Circular Medallion Backdrop -->
+  <circle cx="256" cy="256" r="244" fill="#14110F" stroke="url(#cr-ring)" stroke-width="8"/>
+  <circle cx="256" cy="256" r="232" fill="url(#cr-bg)" stroke="#3D3834" stroke-width="2"/>
+
+  <!-- Clipped Hero Bust Portrait -->
+  <g clip-path="url(#cr-clip)">
+    <circle cx="256" cy="256" r="230" fill="url(#cr-glow)"/>
+
+    <!-- Weathered Traveling Cloak Silhouette & Flowing Hood -->
+    <g stroke="#14110F" stroke-width="5" stroke-linejoin="round">
+      <!-- Outer billowing travel cloak -->
+      <path d="M58 494 L92 332 C108 286 154 256 256 256 C358 256 404 286 420 332 L454 494 Z" fill="url(#cr-cloak)"/>
+      <!-- Inner steel ranger breastplate peeking beneath cloak -->
+      <path d="M186 296 L326 296 L346 494 L166 494 Z" fill="#24272B"/>
+      <path d="M198 312 L314 312 L324 410 L256 446 L188 410 Z" fill="url(#cr-steel)"/>
+      <!-- Left steel shoulder guard -->
+      <path d="M98 336 C116 292 162 276 202 282 L192 344 C150 350 116 368 96 392 Z" fill="url(#cr-steel)"/>
+
+      <!-- Heavy Coiled Rope slung diagonally across chest -->
+      <g>
+        <path d="M150 286 L192 278 L368 470 L328 492 Z" fill="url(#cr-rope)"/>
+        <!-- Rope twist cord lines -->
+        <path d="M164 306 L196 294 M186 330 L218 318 M208 354 L240 342 M230 378 L262 366 M252 402 L284 390 M274 426 L306 414 M296 450 L328 438" stroke="#5E3A12" stroke-width="4.5" stroke-linecap="round"/>
+        <!-- Extra coiled rope loops hanging at right hip/shoulder -->
+        <ellipse cx="364" cy="396" rx="28" ry="44" transform="rotate(-14 364 396)" fill="none" stroke="#14110F" stroke-width="15"/>
+        <ellipse cx="364" cy="396" rx="28" ry="44" transform="rotate(-14 364 396)" fill="none" stroke="url(#cr-rope)" stroke-width="8"/>
+        <ellipse cx="378" cy="404" rx="26" ry="42" transform="rotate(-14 378 404)" fill="none" stroke="#14110F" stroke-width="14"/>
+        <ellipse cx="378" cy="404" rx="26" ry="42" transform="rotate(-14 378 404)" fill="none" stroke="url(#cr-rope)" stroke-width="7"/>
+      </g>
+
+      <!-- Cloak Scarf / High Collar & Clasp -->
+      <path d="M174 268 Q256 322 338 268 L352 326 Q256 368 160 326 Z" fill="#3B3531"/>
+      <path d="M180 302 Q256 334 332 302" fill="none" stroke="#F26B1D" stroke-width="4" stroke-opacity="0.7"/>
+      <!-- Iron cloak pin -->
+      <circle cx="204" cy="316" r="14" fill="#9AA3AD"/>
+      <circle cx="204" cy="316" r="6" fill="#F5B83D"/>
+    </g>
+
+    <!-- Iconic Forged Iron Kettlebell carried/hooked at left foreground shoulder -->
+    <g transform="translate(88, 326) rotate(-10)" stroke="#14110F" stroke-width="4.5" stroke-linejoin="round">
+      <!-- Kettlebell handle -->
+      <path d="M22 44 C18 12 34 2 52 2 C70 2 86 12 82 44" fill="none" stroke="#14110F" stroke-width="18" stroke-linecap="round"/>
+      <path d="M22 44 C18 12 34 2 52 2 C70 2 86 12 82 44" fill="none" stroke="url(#cr-steel)" stroke-width="10" stroke-linecap="round"/>
+      <!-- Heavy cast-iron kettlebell sphere -->
+      <circle cx="52" cy="84" r="46" fill="url(#cr-steel)"/>
+      <circle cx="52" cy="84" r="34" fill="#26292E"/>
+      <!-- Glowing endurance ember rune on kettlebell -->
+      <path d="M52 62 C52 62 66 74 66 86 C66 94 60 100 52 100 C44 100 38 94 38 86 C38 74 52 62 52 62 Z" fill="#F26B1D"/>
+      <path d="M52 74 C52 74 59 81 59 88 C59 93 56 96 52 96 C48 96 45 93 45 88 C45 81 52 74 52 74 Z" fill="#F5B83D"/>
+    </g>
+
+    <!-- Hooded Ranger Head (Shadowed hood with gleaming resolute eyes) -->
+    <g stroke="#14110F" stroke-width="5" stroke-linejoin="round">
+      <!-- Deep pointed traveling hood -->
+      <path d="M148 278 C134 190 168 88 256 76 C344 88 378 190 364 278 C326 300 186 300 148 278 Z" fill="url(#cr-cloak)"/>
+      <!-- Warm orange rim light along hood ridge -->
+      <path d="M156 244 C150 174 182 96 256 84 C308 92 340 132 352 184" fill="none" stroke="#F26B1D" stroke-width="4.5" stroke-linecap="round" stroke-opacity="0.75"/>
+      <!-- Hood inner shadow cavern -->
+      <path d="M180 264 C172 192 198 118 256 112 C314 118 340 192 332 264 Z" fill="#14110F"/>
+
+      <!-- Lean determined face emerging from hood shadow -->
+      <path d="M202 184 C202 150 226 138 256 138 C286 138 310 150 310 184 L304 244 C298 268 278 286 256 288 C234 286 214 268 208 244 Z" fill="url(#cr-skin)"/>
+      <!-- Upper face hood cast shadow -->
+      <path d="M200 184 C202 146 226 136 256 136 C286 136 310 146 312 184 L310 212 Q256 196 202 212 Z" fill="#181412" fill-opacity="0.82" stroke="none"/>
+      <!-- Sharp focused glowing amber-gold eyes peering out -->
+      <path d="M214 202 L242 208 L236 214 L218 210 Z" fill="#F5B83D" stroke="none"/>
+      <path d="M298 202 L270 208 L276 214 L294 210 Z" fill="#F5B83D" stroke="none"/>
+      <circle cx="229" cy="208" r="2.2" fill="#FFF4D1" stroke="none"/>
+      <circle cx="283" cy="208" r="2.2" fill="#FFF4D1" stroke="none"/>
+
+      <!-- Nose & weathered face mask/scarf covering lower chin -->
+      <path d="M256 208 L253 230 L262 232" fill="none" stroke="#7A4B30" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M200 242 Q256 226 312 242 L308 286 Q256 306 204 286 Z" fill="#2A2624"/>
+      <path d="M208 256 Q256 244 304 256" fill="none" stroke="#9AA3AD" stroke-width="2.5" stroke-opacity="0.45"/>
+    </g>
+
+    <!-- Drifting embers -->
+    <path d="M396 154 L399 162 L407 165 L399 168 L396 176 L393 168 L385 165 L393 162 Z" fill="#F5B83D"/>
+    <circle cx="116" cy="184" r="4" fill="#F26B1D"/>
+    <circle cx="144" cy="128" r="3" fill="#F5B83D"/>
+    <circle cx="386" cy="252" r="3.5" fill="#F26B1D"/>
+  </g>
+
+  <!-- Outer medallion rivets -->
+  <circle cx="256" cy="12" r="5" fill="#9AA3AD"/>
+  <circle cx="256" cy="500" r="5" fill="#9AA3AD"/>
+  <circle cx="12" cy="256" r="5" fill="#F26B1D"/>
+  <circle cx="500" cy="256" r="5" fill="#F26B1D"/>
+</svg>

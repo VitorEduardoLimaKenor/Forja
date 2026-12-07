@@ -1,0 +1,332 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" role="img" aria-label="Cena de forja escura com brasas e barra olímpica sobre a bigorna">
+  <title>Forja — Cena de Login</title>
+  <defs>
+    <!-- Base room background gradient (deep charcoal, dark calm right side) -->
+    <linearGradient id="bg-room" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1E1814"/>
+      <stop offset="48%" stop-color="#181411"/>
+      <stop offset="72%" stop-color="#14110F"/>
+      <stop offset="100%" stop-color="#14110F"/>
+    </linearGradient>
+
+    <!-- Forge hearth ambient firelight radiating onto the left half -->
+    <radialGradient id="hearth-ambient" cx="27%" cy="46%" r="44%">
+      <stop offset="0%" stop-color="#F5B83D" stop-opacity="0.45"/>
+      <stop offset="28%" stop-color="#F26B1D" stop-opacity="0.28"/>
+      <stop offset="62%" stop-color="#8A2B08" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#14110F" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Hearth core intense molten glow -->
+    <radialGradient id="hearth-core" cx="50%" cy="68%" r="52%">
+      <stop offset="0%" stop-color="#FFF0B8"/>
+      <stop offset="26%" stop-color="#F5B83D"/>
+      <stop offset="58%" stop-color="#F26B1D"/>
+      <stop offset="88%" stop-color="#7A1F05" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#1E1A17" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Floor reflection from forge fire -->
+    <radialGradient id="floor-glow" cx="30%" cy="82%" r="36%">
+      <stop offset="0%" stop-color="#F26B1D" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#F26B1D" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#14110F" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Stone chimney & pillar gradients -->
+    <linearGradient id="stone-dark" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#27211D"/>
+      <stop offset="60%" stop-color="#1D1916"/>
+      <stop offset="100%" stop-color="#14110F"/>
+    </linearGradient>
+
+    <!-- Anvil metallic gradients -->
+    <linearGradient id="anvil-body" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4A4E55"/>
+      <stop offset="40%" stop-color="#2F3238"/>
+      <stop offset="85%" stop-color="#1D1B1A"/>
+      <stop offset="100%" stop-color="#14110F"/>
+    </linearGradient>
+    <linearGradient id="anvil-top" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F5B83D" stop-opacity="0.85"/>
+      <stop offset="30%" stop-color="#B8C0C9"/>
+      <stop offset="70%" stop-color="#8B949E"/>
+      <stop offset="100%" stop-color="#474D54"/>
+    </linearGradient>
+
+    <!-- Barbell & Olympic steel plate gradients -->
+    <linearGradient id="steel-bar" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F3EDE7"/>
+      <stop offset="30%" stop-color="#B5BDC6"/>
+      <stop offset="65%" stop-color="#757E88"/>
+      <stop offset="100%" stop-color="#393E45"/>
+    </linearGradient>
+    <linearGradient id="plate-face" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#585F68"/>
+      <stop offset="45%" stop-color="#34383E"/>
+      <stop offset="100%" stop-color="#1A1B1E"/>
+    </linearGradient>
+    <linearGradient id="plate-rim-hot" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F5B83D"/>
+      <stop offset="45%" stop-color="#F26B1D"/>
+      <stop offset="100%" stop-color="#6B2B0D"/>
+    </linearGradient>
+
+    <!-- Right-side protective dark vignette for clean login form contrast -->
+    <linearGradient id="right-calm-mask" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#14110F" stop-opacity="0"/>
+      <stop offset="52%" stop-color="#14110F" stop-opacity="0"/>
+      <stop offset="70%" stop-color="#14110F" stop-opacity="0.72"/>
+      <stop offset="86%" stop-color="#14110F" stop-opacity="0.94"/>
+      <stop offset="100%" stop-color="#14110F" stop-opacity="1"/>
+    </linearGradient>
+
+    <!-- Subtle ember spark glow -->
+    <radialGradient id="spark-soft" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFF2C2"/>
+      <stop offset="45%" stop-color="#F5B83D" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#F26B1D" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Stump / pedestal -->
+    <linearGradient id="wood-block" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3E2B1E"/>
+      <stop offset="45%" stop-color="#281C15"/>
+      <stop offset="100%" stop-color="#17120F"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 1. Deep charcoal chamber backdrop -->
+  <rect width="1600" height="1000" fill="url(#bg-room)"/>
+
+  <!-- 2. Background dark stone arches and masonry -->
+  <g opacity="0.55">
+    <!-- Far masonry stone bands -->
+    <path d="M0 160 L980 160 M0 300 L940 300 M0 440 L900 440 M0 580 L880 580" stroke="#2A2420" stroke-width="2"/>
+    <path d="M120 0 L120 680 M310 0 L310 680 M530 0 L530 680 M760 0 L760 680 M960 0 L960 680" stroke="#231E1B" stroke-width="2"/>
+    <!-- Left vaulted stone pillar -->
+    <path d="M0 0 L130 0 L110 720 L0 760 Z" fill="url(#stone-dark)"/>
+    <!-- Mid-right vaulted archway separating forge from dark hall -->
+    <path d="M740 0 L940 0 L940 760 L820 760 L820 260 C820 140 760 70 670 40 L740 0 Z" fill="#191513"/>
+    <!-- Hanging forged ceiling chains on left -->
+    <g stroke="#2F3338" stroke-width="4" fill="none">
+      <path d="M180 0 L180 260"/>
+      <path d="M675 0 L675 340"/>
+      <ellipse cx="180" cy="40" rx="5" ry="12"/>
+      <ellipse cx="180" cy="70" rx="5" ry="12"/>
+      <ellipse cx="180" cy="100" rx="5" ry="12"/>
+      <ellipse cx="180" cy="130" rx="5" ry="12"/>
+      <ellipse cx="675" cy="50" rx="5" ry="12"/>
+      <ellipse cx="675" cy="80" rx="5" ry="12"/>
+      <ellipse cx="675" cy="110" rx="5" ry="12"/>
+      <ellipse cx="675" cy="140" rx="5" ry="12"/>
+      <ellipse cx="675" cy="170" rx="5" ry="12"/>
+    </g>
+  </g>
+
+  <!-- 3. Stone floor plane -->
+  <path d="M0 720 L1600 720 L1600 1000 L0 1000 Z" fill="#161311"/>
+  <line x1="0" y1="720" x2="1050" y2="720" stroke="#2D2622" stroke-width="2"/>
+  <rect x="0" y="650" width="1200" height="350" fill="url(#floor-glow)"/>
+
+  <!-- 4. Ambient forge firelight Wash -->
+  <rect x="0" y="0" width="1200" height="1000" fill="url(#hearth-ambient)"/>
+
+  <!-- 5. Blacksmith Hearth & Chimney Hood (background left) -->
+  <g>
+    <!-- Chimney hood -->
+    <path d="M210 0 L570 0 L625 270 L165 270 Z" fill="#1B1715" stroke="#2C2521" stroke-width="3"/>
+    <path d="M165 270 L625 270 L608 296 L182 296 Z" fill="#2A2420" stroke="#14110F" stroke-width="2"/>
+    <!-- Rim highlight on hood bottom from fire -->
+    <line x1="185" y1="295" x2="605" y2="295" stroke="#F26B1D" stroke-width="3" stroke-opacity="0.75"/>
+
+    <!-- Hearth brick side pillars -->
+    <rect x="180" y="296" width="54" height="270" fill="#201B18" stroke="#14110F" stroke-width="2"/>
+    <rect x="556" y="296" width="54" height="270" fill="#201B18" stroke="#14110F" stroke-width="2"/>
+    <!-- Inner firelight glow on brick walls -->
+    <line x1="234" y1="298" x2="234" y2="560" stroke="#F26B1D" stroke-width="3" stroke-opacity="0.5"/>
+    <line x1="556" y1="298" x2="556" y2="560" stroke="#F26B1D" stroke-width="3" stroke-opacity="0.5"/>
+
+    <!-- Hearth fire chamber -->
+    <rect x="234" y="296" width="322" height="260" fill="#17110E"/>
+    <ellipse cx="395" cy="490" rx="185" ry="135" fill="url(#hearth-core)"/>
+
+    <!-- Stylized roaring forge flames inside hearth -->
+    <path d="M285 520 C275 460 315 415 335 370 C340 410 355 425 368 430 C362 375 390 325 412 300 C428 345 456 385 450 432 C468 415 480 390 486 368 C508 408 518 465 495 520 Z" fill="#F26B1D" fill-opacity="0.88"/>
+    <path d="M322 522 C318 475 348 440 368 405 C375 435 388 446 398 448 C396 408 415 372 428 355 C442 390 462 425 456 465 C470 452 478 438 482 425 C492 456 490 495 470 522 Z" fill="#F5B83D" fill-opacity="0.92"/>
+    <path d="M358 525 C358 488 380 460 402 430 C424 460 444 488 442 525 Z" fill="#FFF1C2" fill-opacity="0.9"/>
+
+    <!-- Glowing coal bed -->
+    <path d="M234 510 Q315 488 395 495 Q475 488 556 510 L556 565 L234 565 Z" fill="#2A1710"/>
+    <g fill="#F26B1D">
+      <ellipse cx="290" cy="518" rx="22" ry="9" fill-opacity="0.85"/>
+      <ellipse cx="350" cy="510" rx="28" ry="11" fill="#F5B83D"/>
+      <ellipse cx="415" cy="512" rx="34" ry="12" fill="#FFF0B8"/>
+      <ellipse cx="472" cy="516" rx="26" ry="10" fill="#F5B83D"/>
+      <ellipse cx="515" cy="522" rx="18" ry="8" fill-opacity="0.8"/>
+    </g>
+
+    <!-- Stone hearth table -->
+    <rect x="155" y="546" width="480" height="32" rx="3" fill="#27221E" stroke="#14110F" stroke-width="2"/>
+    <line x1="160" y1="548" x2="630" y2="548" stroke="#F26B1D" stroke-width="2" stroke-opacity="0.55"/>
+    <rect x="175" y="578" width="440" height="150" fill="#1C1815" stroke="#14110F" stroke-width="2"/>
+  </g>
+
+  <!-- 6. Spare cast-iron weight plates leaning on floor (left foreground depth) -->
+  <g opacity="0.88">
+    <ellipse cx="145" cy="790" rx="44" ry="86" transform="rotate(-14 145 790)" fill="url(#plate-face)" stroke="#14110F" stroke-width="3"/>
+    <ellipse cx="151" cy="790" rx="30" ry="62" transform="rotate(-14 151 790)" fill="none" stroke="#6E7781" stroke-width="2.5" stroke-opacity="0.45"/>
+    <ellipse cx="150" cy="790" rx="10" ry="20" transform="rotate(-14 150 790)" fill="#14110F" stroke="#F26B1D" stroke-width="1.5" stroke-opacity="0.6"/>
+  </g>
+
+  <!-- 7. Heavy Forged Anvil & Timber Stump (Hero Foreground Left-Center) -->
+  <g>
+    <!-- Ground shadow -->
+    <ellipse cx="455" cy="908" rx="295" ry="34" fill="#090706" fill-opacity="0.85"/>
+
+    <!-- Heavy timber / iron-banded anvil block -->
+    <path d="M295 758 L615 758 L636 898 L274 898 Z" fill="url(#wood-block)" stroke="#14110F" stroke-width="3"/>
+    <!-- Iron reinforcing bands around stump -->
+    <path d="M289 792 L621 792 L624 812 L286 812 Z" fill="#2F3338" stroke="#14110F" stroke-width="2"/>
+    <path d="M280 854 L630 854 L633 874 L277 874 Z" fill="#2F3338" stroke="#14110F" stroke-width="2"/>
+    <!-- Warm fire rim highlight on iron bands -->
+    <line x1="292" y1="794" x2="480" y2="794" stroke="#F26B1D" stroke-width="2" stroke-opacity="0.55"/>
+    <line x1="284" y1="856" x2="465" y2="856" stroke="#F26B1D" stroke-width="1.8" stroke-opacity="0.45"/>
+
+    <!-- Blacksmith Anvil -->
+    <path d="M175 612 C228 594 282 590 335 590 L615 590 L672 618 L612 652 L556 662 C552 702 574 734 612 752 L624 776 L290 776 L302 752 C340 734 362 702 358 672 C284 666 220 648 175 612 Z" fill="url(#anvil-body)" stroke="#14110F" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Top striking face -->
+    <path d="M322 592 L614 592 L654 613 L342 613 Z" fill="url(#anvil-top)"/>
+    <!-- Glowing fire rim light along left horn and waist -->
+    <path d="M180 612 C230 596 280 593 332 593" fill="none" stroke="#F5B83D" stroke-width="3" stroke-linecap="round" stroke-opacity="0.8"/>
+    <path d="M356 672 C360 704 342 732 308 750" fill="none" stroke="#F26B1D" stroke-width="3" stroke-linecap="round" stroke-opacity="0.65"/>
+    <!-- Recessed waist shadow -->
+    <path d="M376 670 C388 704 374 732 352 748 L560 748 C538 732 524 704 536 670 Z" fill="#14110F" fill-opacity="0.34"/>
+    <!-- Base bevel highlight -->
+    <line x1="305" y1="762" x2="608" y2="762" stroke="#9AA3AD" stroke-width="2" stroke-opacity="0.35"/>
+  </g>
+
+  <!-- 8. Heavy Olympic Barbell resting majestically across the Anvil -->
+  <g>
+    <!-- Shadow cast by barbell onto anvil face -->
+    <ellipse cx="475" cy="596" rx="145" ry="6" fill="#0B0908" fill-opacity="0.7"/>
+
+    <!-- Left side loaded Olympic weight plates (3 stacked plates in crisp perspective) -->
+    <g>
+      <!-- Outer-most plate (left) -->
+      <ellipse cx="142" cy="576" rx="28" ry="96" fill="#23262B" stroke="#14110F" stroke-width="3"/>
+      <ellipse cx="152" cy="576" rx="28" ry="96" fill="url(#plate-face)" stroke="#14110F" stroke-width="3"/>
+      <ellipse cx="152" cy="576" rx="20" ry="72" fill="none" stroke="url(#plate-rim-hot)" stroke-width="3.2" stroke-opacity="0.85"/>
+      <!-- Middle heavy plate -->
+      <ellipse cx="184" cy="576" rx="30" ry="110" fill="#23262B" stroke="#14110F" stroke-width="3"/>
+      <ellipse cx="198" cy="576" rx="30" ry="110" fill="url(#plate-face)" stroke="#14110F" stroke-width="3"/>
+      <ellipse cx="198" cy="576" rx="21" ry="82" fill="none" stroke="#9AA3AD" stroke-width="2.5" stroke-opacity="0.5"/>
+      <!-- Inner heaviest 25kg plate -->
+      <ellipse cx="232" cy="576" rx="34" ry="126" fill="#23262B" stroke="#14110F" stroke-width="3"/>
+      <ellipse cx="248" cy="576" rx="34" ry="126" fill="url(#plate-face)" stroke="#14110F" stroke-width="3"/>
+      <ellipse cx="248" cy="576" rx="24" ry="94" fill="none" stroke="url(#plate-rim-hot)" stroke-width="4"/>
+      <ellipse cx="248" cy="576" rx="10" ry="34" fill="#14110F" stroke="#9AA3AD" stroke-width="2"/>
+      <!-- Warm firelight crescent on inner plate rim -->
+      <path d="M248 450 A34 126 0 0 1 281 576" fill="none" stroke="#F5B83D" stroke-width="3" stroke-linecap="round" stroke-opacity="0.75"/>
+    </g>
+
+    <!-- Olympic steel barbell shaft resting across anvil top -->
+    <rect x="248" y="566" width="465" height="20" rx="4" fill="url(#steel-bar)" stroke="#14110F" stroke-width="2.5"/>
+    <!-- Left & Right Olympic sleeves / collars -->
+    <rect x="266" y="558" width="24" height="36" rx="3" fill="#8C959F" stroke="#14110F" stroke-width="2.5"/>
+    <rect x="272" y="561" width="6" height="30" fill="#F5B83D"/>
+    <rect x="650" y="558" width="24" height="36" rx="3" fill="#8C959F" stroke="#14110F" stroke-width="2.5"/>
+    <rect x="662" y="561" width="6" height="30" fill="#F5B83D"/>
+    <!-- Knurling texture marks on shaft -->
+    <g stroke="#2C3036" stroke-width="1.5" stroke-opacity="0.6">
+      <line x1="340" y1="568" x2="340" y2="584"/>
+      <line x1="348" y1="568" x2="348" y2="584"/>
+      <line x1="356" y1="568" x2="356" y2="584"/>
+      <line x1="364" y1="568" x2="364" y2="584"/>
+      <line x1="372" y1="568" x2="372" y2="584"/>
+      <line x1="380" y1="568" x2="380" y2="584"/>
+      <line x1="560" y1="568" x2="560" y2="584"/>
+      <line x1="568" y1="568" x2="568" y2="584"/>
+      <line x1="576" y1="568" x2="576" y2="584"/>
+      <line x1="584" y1="568" x2="584" y2="584"/>
+      <line x1="592" y1="568" x2="592" y2="584"/>
+      <line x1="600" y1="568" x2="600" y2="584"/>
+    </g>
+    <!-- Glowing top specular line on barbell shaft -->
+    <line x1="292" y1="570" x2="648" y2="570" stroke="#FFF2CC" stroke-width="2.2" stroke-opacity="0.8"/>
+
+    <!-- Right side loaded Olympic weight plates -->
+    <g>
+      <!-- Inner heaviest plate -->
+      <ellipse cx="696" cy="576" rx="34" ry="126" fill="url(#plate-face)" stroke="#14110F" stroke-width="3"/>
+      <ellipse cx="712" cy="576" rx="34" ry="126" fill="#23262B" stroke="#14110F" stroke-width="3"/>
+      <!-- Firelight left rim reflection -->
+      <path d="M696 450 A34 126 0 0 0 663 576 A34 126 0 0 0 696 702" fill="none" stroke="#F26B1D" stroke-width="3.5" stroke-opacity="0.85"/>
+      <!-- Middle plate -->
+      <ellipse cx="742" cy="576" rx="30" ry="110" fill="url(#plate-face)" stroke="#14110F" stroke-width="3"/>
+      <ellipse cx="756" cy="576" rx="30" ry="110" fill="#23262B" stroke="#14110F" stroke-width="3"/>
+      <ellipse cx="756" cy="576" rx="20" ry="76" fill="none" stroke="#9AA3AD" stroke-width="2" stroke-opacity="0.4"/>
+      <!-- Outer plate -->
+      <ellipse cx="786" cy="576" rx="27" ry="94" fill="url(#plate-face)" stroke="#14110F" stroke-width="3"/>
+      <ellipse cx="798" cy="576" rx="27" ry="94" fill="#1E2024" stroke="#14110F" stroke-width="3"/>
+      <ellipse cx="798" cy="576" rx="18" ry="66" fill="none" stroke="url(#plate-rim-hot)" stroke-width="2.5" stroke-opacity="0.7"/>
+      <ellipse cx="798" cy="576" rx="8" ry="26" fill="#14110F" stroke="#9AA3AD" stroke-width="2"/>
+      <!-- End of steel sleeve protruding -->
+      <rect x="796" y="567" width="38" height="18" rx="4" fill="url(#steel-bar)" stroke="#14110F" stroke-width="2"/>
+    </g>
+  </g>
+
+  <!-- 9. Blacksmith hammer resting against the anvil stump -->
+  <g transform="rotate(24 635 810)">
+    <rect x="630" y="725" width="16" height="160" rx="5" fill="#4E3524" stroke="#14110F" stroke-width="2.5"/>
+    <path d="M600 704 L676 704 L684 714 L684 734 L676 742 L600 742 L592 732 L592 714 Z" fill="#5D646D" stroke="#14110F" stroke-width="3"/>
+    <line x1="602" y1="710" x2="672" y2="710" stroke="#F5B83D" stroke-width="2.5" stroke-opacity="0.7"/>
+  </g>
+
+  <!-- 10. Floating Embers & Rising Forge Sparks (rich on left, fading softly toward right) -->
+  <g>
+    <!-- Larger glowing ember orbs -->
+    <circle cx="310" cy="380" r="14" fill="url(#spark-soft)"/>
+    <circle cx="310" cy="380" r="3" fill="#FFF2C2"/>
+    <circle cx="482" cy="325" r="16" fill="url(#spark-soft)"/>
+    <circle cx="482" cy="325" r="3.4" fill="#FFF2C2"/>
+    <circle cx="605" cy="435" r="13" fill="url(#spark-soft)"/>
+    <circle cx="605" cy="435" r="2.8" fill="#F5B83D"/>
+    <circle cx="220" cy="470" r="11" fill="url(#spark-soft)"/>
+    <circle cx="220" cy="470" r="2.4" fill="#F5B83D"/>
+    <circle cx="445" cy="240" r="12" fill="url(#spark-soft)"/>
+    <circle cx="445" cy="240" r="2.4" fill="#F5B83D"/>
+    <circle cx="725" cy="365" r="10" fill="url(#spark-soft)"/>
+    <circle cx="725" cy="365" r="2.2" fill="#F26B1D"/>
+
+    <!-- Crisp diamond sparks -->
+    <path d="M365 270 L368 279 L377 282 L368 285 L365 294 L362 285 L353 282 L362 279 Z" fill="#F5B83D"/>
+    <path d="M555 370 L557.5 377 L564.5 379.5 L557.5 382 L555 389 L552.5 382 L545.5 379.5 L552.5 377 Z" fill="#F26B1D"/>
+    <path d="M275 430 L277 435.5 L282.5 437.5 L277 439.5 L275 445 L273 439.5 L267.5 437.5 L273 435.5 Z" fill="#FFD875"/>
+
+    <!-- Drifting ember motes -->
+    <circle cx="195" cy="340" r="2.4" fill="#F26B1D" fill-opacity="0.85"/>
+    <circle cx="260" cy="240" r="2" fill="#F5B83D" fill-opacity="0.75"/>
+    <circle cx="330" cy="180" r="2.2" fill="#F26B1D" fill-opacity="0.65"/>
+    <circle cx="410" cy="145" r="1.8" fill="#F5B83D" fill-opacity="0.6"/>
+    <circle cx="515" cy="205" r="2.5" fill="#F26B1D" fill-opacity="0.75"/>
+    <circle cx="585" cy="285" r="2.2" fill="#F5B83D" fill-opacity="0.8"/>
+    <circle cx="655" cy="495" r="2.6" fill="#F5B83D" fill-opacity="0.75"/>
+    <circle cx="760" cy="270" r="2" fill="#F26B1D" fill-opacity="0.55"/>
+    <circle cx="840" cy="410" r="1.8" fill="#F26B1D" fill-opacity="0.4"/>
+    <circle cx="430" cy="650" r="2.5" fill="#F5B83D" fill-opacity="0.8"/>
+    <circle cx="510" cy="685" r="2" fill="#F26B1D" fill-opacity="0.7"/>
+    <circle cx="335" cy="835" r="2.2" fill="#F26B1D" fill-opacity="0.6"/>
+  </g>
+
+  <!-- 11. Right-side calm charcoal gradient ensuring clean negative space for login form -->
+  <rect x="0" y="0" width="1600" height="1000" fill="url(#right-calm-mask)"/>
+
+  <!-- 12. Subtle ambient ember flecks far right edge (unobtrusive atmosphere) -->
+  <g opacity="0.35">
+    <circle cx="1060" cy="145" r="2" fill="#F26B1D"/>
+    <circle cx="1490" cy="870" r="2.2" fill="#F5B83D"/>
+    <circle cx="1420" cy="120" r="1.6" fill="#F26B1D"/>
+    <circle cx="1115" cy="895" r="1.8" fill="#F26B1D"/>
+  </g>
+</svg>

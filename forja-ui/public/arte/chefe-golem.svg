@@ -1,0 +1,214 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 768" width="768" height="768" role="img" aria-label="Chefe Golem de Ferro">
+  <title>Golem de Ferro</title>
+  <defs>
+    <!-- Dark forge boss arena backdrop -->
+    <radialGradient id="golem-bg" cx="50%" cy="46%" r="58%">
+      <stop offset="0%" stop-color="#351B10"/>
+      <stop offset="42%" stop-color="#1E1815"/>
+      <stop offset="82%" stop-color="#14110F"/>
+      <stop offset="100%" stop-color="#0D0B0A"/>
+    </radialGradient>
+
+    <!-- Under-lit furnace heat aura behind golem -->
+    <radialGradient id="golem-aura" cx="50%" cy="52%" r="44%">
+      <stop offset="0%" stop-color="#F5B83D" stop-opacity="0.45"/>
+      <stop offset="45%" stop-color="#F26B1D" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#F26B1D" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Molten furnace core gradient -->
+    <radialGradient id="golem-core" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFF7D6"/>
+      <stop offset="35%" stop-color="#F5B83D"/>
+      <stop offset="72%" stop-color="#F26B1D"/>
+      <stop offset="100%" stop-color="#9E2506"/>
+    </radialGradient>
+
+    <!-- Heavy cast iron & steel gradients -->
+    <linearGradient id="iron-main" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8A939E"/>
+      <stop offset="35%" stop-color="#555C65"/>
+      <stop offset="75%" stop-color="#2D3137"/>
+      <stop offset="100%" stop-color="#1A1C20"/>
+    </linearGradient>
+    <linearGradient id="iron-plate" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#9AA3AD"/>
+      <stop offset="30%" stop-color="#5B636D"/>
+      <stop offset="75%" stop-color="#2F343B"/>
+      <stop offset="100%" stop-color="#191B1F"/>
+    </linearGradient>
+    <linearGradient id="bar-steel" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#C8D0D9"/>
+      <stop offset="45%" stop-color="#8A939E"/>
+      <stop offset="100%" stop-color="#3E444C"/>
+    </linearGradient>
+    <linearGradient id="lava-seam" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF0B5"/>
+      <stop offset="45%" stop-color="#F5B83D"/>
+      <stop offset="100%" stop-color="#F26B1D"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Arena backdrop -->
+  <rect width="768" height="768" fill="url(#golem-bg)"/>
+  <circle cx="384" cy="390" r="330" fill="url(#golem-aura)"/>
+
+  <!-- Subtle dark forge pillars in background -->
+  <g opacity="0.32" fill="#14110F">
+    <rect x="42" y="0" width="68" height="768"/>
+    <rect x="658" y="0" width="68" height="768"/>
+    <path d="M110 120 Q384 20 658 120" fill="none" stroke="#362A24" stroke-width="6"/>
+  </g>
+
+  <!-- Ground pedestal crack glow -->
+  <ellipse cx="384" cy="706" rx="285" ry="38" fill="#0A0807" fill-opacity="0.88"/>
+  <path d="M195 702 L270 692 L340 712 L428 708 L502 694 L575 705" fill="none" stroke="#F26B1D" stroke-width="3" stroke-linecap="round" stroke-opacity="0.7"/>
+
+  <!-- === BACK BARBELL SPINE & COLLAR SPIKES === -->
+  <g stroke="#14110F" stroke-width="4">
+    <!-- Twin angled Olympic barbell ends jutting behind shoulders -->
+    <g transform="rotate(-28 245 210)">
+      <rect x="195" y="135" width="26" height="140" rx="5" fill="url(#bar-steel)"/>
+      <rect x="183" y="145" width="50" height="18" rx="4" fill="#464C54"/>
+      <rect x="187" y="168" width="42" height="14" rx="3" fill="#F26B1D"/>
+    </g>
+    <g transform="rotate(28 523 210)">
+      <rect x="547" y="135" width="26" height="140" rx="5" fill="url(#bar-steel)"/>
+      <rect x="535" y="145" width="50" height="18" rx="4" fill="#464C54"/>
+      <rect x="539" y="168" width="42" height="14" rx="3" fill="#F26B1D"/>
+    </g>
+  </g>
+
+  <!-- === MASSIVE LEGS / WAIST BASE (Fused iron plates & shafts) === -->
+  <g stroke="#14110F" stroke-width="4" stroke-linejoin="round">
+    <!-- Pelvis / waist furnace joint -->
+    <polygon points="286,472 482,472 456,556 312,556" fill="url(#iron-main)"/>
+    <polygon points="346,488 422,488 408,540 360,540" fill="url(#lava-seam)"/>
+    <!-- Heavy forged belt plate -->
+    <rect x="278" y="458" width="212" height="28" rx="6" fill="url(#iron-plate)"/>
+    <rect x="364" y="454" width="40" height="36" rx="5" fill="#F5B83D"/>
+    <!-- Left leg pillar -->
+    <path d="M272 548 L358 548 L342 698 L224 698 L244 612 Z" fill="url(#iron-main)"/>
+    <ellipse cx="292" cy="616" rx="42" ry="20" fill="url(#iron-plate)"/>
+    <line x1="252" y1="654" x2="334" y2="654" stroke="#F26B1D" stroke-width="5"/>
+    <!-- Right leg pillar -->
+    <path d="M410 548 L496 548 L524 612 L544 698 L426 698 Z" fill="url(#iron-main)"/>
+    <ellipse cx="476" cy="616" rx="42" ry="20" fill="url(#iron-plate)"/>
+    <line x1="434" y1="654" x2="516" y2="654" stroke="#F26B1D" stroke-width="5"/>
+  </g>
+
+  <!-- === COLOSSAL TORSO (Fused weight plates & barbell ribcage) === -->
+  <g stroke="#14110F" stroke-width="4" stroke-linejoin="round">
+    <!-- Inner molten torso cavity -->
+    <path d="M236 260 L532 260 L488 468 L280 468 Z" fill="#2A1108"/>
+    <!-- Armored outer pectoral iron slabs -->
+    <path d="M214 242 L366 266 L342 462 L262 452 L222 332 Z" fill="url(#iron-main)"/>
+    <path d="M554 242 L402 266 L426 462 L506 452 L546 332 Z" fill="url(#iron-main)"/>
+    <!-- Glowing magma fissures across chest armor -->
+    <path d="M254 290 L316 324 L298 378" fill="none" stroke="url(#lava-seam)" stroke-width="5" stroke-linecap="round"/>
+    <path d="M514 290 L452 324 L470 378" fill="none" stroke="url(#lava-seam)" stroke-width="5" stroke-linecap="round"/>
+
+    <!-- Bent steel barbell ribs framing the chest reactor -->
+    <path d="M266 392 L352 406 M276 426 L348 436 M502 392 L416 406 M492 426 L420 436" stroke="url(#bar-steel)" stroke-width="11" stroke-linecap="round"/>
+
+    <!-- CENTRAL MOLTEN WEIGHT-PLATE FURNACE CORE -->
+    <circle cx="384" cy="346" r="78" fill="url(#iron-plate)"/>
+    <circle cx="384" cy="346" r="62" fill="url(#golem-core)"/>
+    <!-- Cast-iron weight plate spokes bolted over the glowing reactor -->
+    <circle cx="384" cy="346" r="52" fill="none" stroke="#24272C" stroke-width="10"/>
+    <path d="M384 282 L384 316 M384 376 L384 410 M320 346 L354 346 M414 346 L448 346" stroke="#2D3137" stroke-width="12" stroke-linecap="round"/>
+    <!-- Core sleeve center -->
+    <circle cx="384" cy="346" r="24" fill="#14110F" stroke="#F5B83D" stroke-width="4"/>
+    <circle cx="384" cy="346" r="12" fill="#FFF7D6"/>
+  </g>
+
+  <!-- === GIGANTIC WEIGHT-PLATE SHOULDERS (ANILHAS FUNDIDAS) === -->
+  <g stroke="#14110F" stroke-width="4">
+    <!-- Left Shoulder Stack -->
+    <g transform="rotate(-18 192 265)">
+      <ellipse cx="176" cy="265" rx="74" ry="104" fill="#23262B"/>
+      <ellipse cx="198" cy="265" rx="74" ry="104" fill="url(#iron-plate)"/>
+      <ellipse cx="198" cy="265" rx="54" ry="78" fill="none" stroke="#F26B1D" stroke-width="4.5" stroke-opacity="0.85"/>
+      <ellipse cx="198" cy="265" rx="34" ry="50" fill="#1E2025"/>
+      <!-- Weight plate grip cutouts -->
+      <rect x="190" y="176" width="16" height="22" rx="4" fill="#14110F"/>
+      <rect x="190" y="332" width="16" height="22" rx="4" fill="#14110F"/>
+      <!-- Glowing hub bolt -->
+      <ellipse cx="198" cy="265" rx="14" ry="20" fill="url(#golem-core)"/>
+    </g>
+
+    <!-- Right Shoulder Stack -->
+    <g transform="rotate(18 576 265)">
+      <ellipse cx="592" cy="265" rx="74" ry="104" fill="#23262B"/>
+      <ellipse cx="570" cy="265" rx="74" ry="104" fill="url(#iron-plate)"/>
+      <ellipse cx="570" cy="265" rx="54" ry="78" fill="none" stroke="#F26B1D" stroke-width="4.5" stroke-opacity="0.85"/>
+      <ellipse cx="570" cy="265" rx="34" ry="50" fill="#1E2025"/>
+      <rect x="562" y="176" width="16" height="22" rx="4" fill="#14110F"/>
+      <rect x="562" y="332" width="16" height="22" rx="4" fill="#14110F"/>
+      <ellipse cx="570" cy="265" rx="14" ry="20" fill="url(#golem-core)"/>
+    </g>
+  </g>
+
+  <!-- === COLOSSAL BARBELL ARMS, CHAINS & PLATE-KNUCKLE FISTS === -->
+  <g stroke="#14110F" stroke-width="4" stroke-linejoin="round">
+    <!-- Left Arm -->
+    <path d="M136 346 L210 356 L196 476 L112 464 Z" fill="url(#bar-steel)"/>
+    <!-- Molten elbow joint -->
+    <circle cx="154" cy="456" r="24" fill="url(#golem-core)"/>
+    <!-- Left massive forearm & clenched iron fist -->
+    <path d="M98 462 L212 470 L226 576 L186 624 L94 614 L74 548 Z" fill="url(#iron-main)"/>
+    <!-- Glowing steel chain wrapped around left forearm -->
+    <path d="M104 494 L214 510 M96 528 L218 544" stroke="#F5B83D" stroke-width="7" stroke-linecap="round"/>
+    <!-- Left knuckle weight-plate ridge -->
+    <path d="M94 584 L208 594" stroke="#9AA3AD" stroke-width="10" stroke-linecap="round"/>
+    <path d="M114 566 L114 616 M148 568 L148 618 M182 570 L182 618" stroke="#14110F" stroke-width="5"/>
+
+    <!-- Right Arm -->
+    <path d="M632 346 L558 356 L572 476 L656 464 Z" fill="url(#bar-steel)"/>
+    <!-- Molten elbow joint -->
+    <circle cx="614" cy="456" r="24" fill="url(#golem-core)"/>
+    <!-- Right massive forearm & clenched iron fist -->
+    <path d="M670 462 L556 470 L542 576 L582 624 L674 614 L694 548 Z" fill="url(#iron-main)"/>
+    <!-- Glowing steel chain wrapped around right forearm -->
+    <path d="M664 494 L554 510 M672 528 L550 544" stroke="#F5B83D" stroke-width="7" stroke-linecap="round"/>
+    <!-- Right knuckle weight-plate ridge -->
+    <path d="M674 584 L560 594" stroke="#9AA3AD" stroke-width="10" stroke-linecap="round"/>
+    <path d="M654 566 L654 616 M620 568 L620 618 M586 570 L586 618" stroke="#14110F" stroke-width="5"/>
+  </g>
+
+  <!-- === FORGED IRON FURNACE HEAD & INCANDESCENT EYES === -->
+  <g stroke="#14110F" stroke-width="4" stroke-linejoin="round">
+    <!-- Heavy iron neck collar -->
+    <polygon points="322,238 446,238 462,272 306,272" fill="#2A2D33"/>
+    <!-- Angular forged helm / head -->
+    <path d="M318 148 L352 104 L416 104 L450 148 L442 238 L384 260 L326 238 Z" fill="url(#iron-plate)"/>
+    <!-- Crown crest steel ridge -->
+    <polygon points="366,86 402,86 410,152 358,152" fill="url(#bar-steel)"/>
+    <!-- Brow guard casting menacing shadow -->
+    <path d="M312 162 L384 180 L456 162 L448 184 L384 198 L320 184 Z" fill="#32373E"/>
+    <!-- Recessed blazing furnace visor -->
+    <path d="M332 184 L384 198 L436 184 L428 216 L384 226 L340 216 Z" fill="#14110F"/>
+    <!-- Fierce incandescent molten eyes -->
+    <polygon points="342,194 374,202 368,214 346,208" fill="#FFF7D6" stroke="none"/>
+    <polygon points="426,194 394,202 400,214 422,208" fill="#FFF7D6" stroke="none"/>
+    <!-- Eye glow halos -->
+    <polygon points="338,191 378,201 370,217 343,210" fill="#F5B83D" fill-opacity="0.45" stroke="none"/>
+    <polygon points="430,191 390,201 398,217 425,210" fill="#F5B83D" fill-opacity="0.45" stroke="none"/>
+    <!-- Jaw furnace vents -->
+    <path d="M352 232 L364 246 M374 235 L378 250 M394 235 L390 250 M416 232 L404 246" stroke="#F26B1D" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- === DRIFTING FORGE SPARKS & BOSS ENERGY === -->
+  <g>
+    <path d="M126 176 L130 188 L142 192 L130 196 L126 208 L122 196 L110 192 L122 188 Z" fill="#F5B83D"/>
+    <path d="M648 164 L652 175 L663 179 L652 183 L648 194 L644 183 L633 179 L644 175 Z" fill="#F26B1D"/>
+    <path d="M686 382 L689 390 L697 393 L689 396 L686 404 L683 396 L675 393 L683 390 Z" fill="#F5B83D"/>
+    <circle cx="96" cy="312" r="4.5" fill="#F26B1D"/>
+    <circle cx="164" cy="128" r="3.5" fill="#FFD875"/>
+    <circle cx="596" cy="112" r="4" fill="#F5B83D"/>
+    <circle cx="690" cy="276" r="3.8" fill="#F26B1D"/>
+    <circle cx="242" cy="542" r="3.5" fill="#F5B83D"/>
+    <circle cx="528" cy="534" r="3.5" fill="#F26B1D"/>
+    <circle cx="384" cy="642" r="4" fill="#F5B83D" fill-opacity="0.85"/>
+  </g>
+</svg>

@@ -1,0 +1,164 @@
+<div class="pagina">
+  @if (carregando()) {
+    <div class="grade grade-2">
+      <p-skeleton height="220px" borderRadius="14px" />
+      <p-skeleton height="220px" borderRadius="14px" />
+    </div>
+  } @else if (semPersonagem()) {
+    <section class="painel criacao">
+      <h1>Forje o seu herói</h1>
+      <p class="texto-suave">Escolha um nome, a sua classe (objetivo principal) e quantas vezes por semana pretende treinar.</p>
+      <form [formGroup]="form" (ngSubmit)="criarPersonagem()" class="formulario">
+        <div class="campo col-8">
+          <label for="nome">Nome do personagem</label>
+          <input pInputText id="nome" formControlName="nome" maxlength="50" />
+          @if (form.controls.nome.touched && form.controls.nome.invalid) {
+            <small class="erro">Dê um nome ao seu herói.</small>
+          }
+        </div>
+        <div class="campo col-4">
+          <label for="frequencia">Treinos por semana</label>
+          <p-inputnumber inputId="frequencia" formControlName="frequenciaSemanalAlvo" [min]="1" [max]="7" [showButtons]="true" />
+        </div>
+        <div class="campo">
+          <label>Classe</label>
+          <div class="classes">
+            @for (objetivo of objetivos; track objetivo.valor) {
+              <button type="button" class="classe" [class.selecionada]="form.controls.objetivoPrincipal.value === objetivo.valor"
+                (click)="form.controls.objetivoPrincipal.setValue(objetivo.valor)">
+                <img [src]="avatar(objetivo.valor)" [alt]="objetivo.classe" />
+                <strong>{{ objetivo.classe }}</strong>
+                <span>{{ objetivo.rotulo }} · {{ objetivo.descricao }}</span>
+              </button>
+            }
+          </div>
+        </div>
+        <div class="campo acoes acoes-fim">
+          <p-button type="submit" label="Forjar herói" icon="pi pi-hammer" [loading]="criando()" />
+        </div>
+      </form>
+    </section>
+  } @else if (personagem(); as p) {
+    <section class="heroi painel">
+      <img class="avatar" [src]="avatar(p.objetivoPrincipal)" [alt]="p.nome" />
+      <div class="dados">
+        <span class="texto-ouro classe-nome">{{ nomeClasse(p.objetivoPrincipal) }}</span>
+        <h1>{{ p.nome }}</h1>
+        <p class="texto-suave">Nível <strong class="texto-ouro nivel">{{ p.nivel }}</strong> · {{ p.experienciaTotal | number }} de experiência</p>
+        <div class="barra-xp" [pTooltip]="progressoNivel().atual + ' / ' + progressoNivel().necessario + ' para o nível ' + (p.nivel + 1)">
+          <p-progressbar [value]="progressoNivel().percentual" [showValue]="false" />
+          <small class="texto-suave">{{ progressoNivel().atual | number }} / {{ progressoNivel().necessario | number }} XP para o nível {{ p.nivel + 1 }}</small>
+        </div>
+        <div class="selos">
+          <p-tag severity="warn" icon="pi pi-fire" [value]="'Sequência: ' + p.sequenciaAtual + ' (recorde ' + p.maiorSequencia + ')'" />
+          <p-tag severity="info" icon="pi pi-calendar" [value]="p.frequenciaSemanalAlvo + 'x por semana'" />
+          @if (p.ultimoTreinoEm) {
+            <p-tag severity="secondary" icon="pi pi-clock" [value]="'Último treino: ' + (p.ultimoTreinoEm | date: 'dd/MM/yyyy')" />
+          }
+        </div>
+      </div>
+      <div class="acao-treino">
+        <p-button [label]="emAndamento() ? 'Continuar treino' : 'Começar treino'" icon="pi pi-bolt" size="large" (onClick)="irParaTreino()" />
+      </div>
+    </section>
+
+    <div class="grade grade-4 atributos">
+      @for (atributo of p.atributos; track atributo.tipo) {
+        <div class="painel atributo" [pTooltip]="rotulosAtributo[atributo.tipo].descricao">
+          <img [src]="iconeAtributo(atributo.tipo)" alt="" />
+          <div>
+            <span class="texto-suave">{{ rotulosAtributo[atributo.tipo].rotulo }}</span>
+            <strong>Nv. {{ atributo.nivel }}</strong>
+            <p-progressbar [value]="percentualAtributo(atributo.experiencia)" [showValue]="false" styleClass="barra-fina" />
+          </div>
+        </div>
+      }
+    </div>
+
+    <div class="grade grade-2">
+      <section class="painel">
+        <h2>Missões</h2>
+        @for (missao of missoesAtivas(); track missao.id) {
+          <div class="missao">
+            <div class="acoes">
+              <strong>{{ missao.titulo }}</strong>
+              <span class="espaco"></span>
+              <small class="texto-suave">até {{ missao.prazoEm | date: 'dd/MM HH:mm' }}</small>
+            </div>
+            <p class="texto-suave">{{ missao.descricao }}</p>
+            @for (objetivo of missao.objetivos; track objetivo.id) {
+              <div class="objetivo">
+                <span>{{ objetivo.descricao }}</span>
+                <span class="numero">{{ objetivo.valorAtual | number: '1.0-0' }} / {{ objetivo.valorAlvo | number: '1.0-0' }}</span>
+              </div>
+              <p-progressbar [value]="percentual(objetivo.valorAtual, objetivo.valorAlvo)" [showValue]="false" styleClass="barra-fina" />
+            }
+            @if (missao.recompensa) {
+              <small class="texto-ouro"><i class="pi pi-gift"></i> {{ missao.recompensa.nome }}</small>
+            }
+          </div>
+        } @empty {
+          <p class="texto-suave">Nenhuma missão ativa.</p>
+        }
+        <small class="texto-suave">Missões concluídas: {{ missoesConcluidas() }}</small>
+      </section>
+
+      <section class="painel chefe">
+        @if (chefe(); as c) {
+          <img [src]="arteChefe" [alt]="c.nomeChefe" />
+          <div>
+            <h2>{{ c.nomeChefe }}</h2>
+            <p class="texto-suave">{{ c.descricao }}</p>
+            <div class="objetivo">
+              <span>Vida</span>
+              <span class="numero">{{ c.vidaRestanteChefe | number }} / {{ c.vidaTotalChefe | number }}</span>
+            </div>
+            <p-progressbar [value]="vidaChefe(c)" [showValue]="false" styleClass="barra-vida" />
+            <small class="texto-suave">Prazo: {{ c.prazoEm | date: 'dd/MM/yyyy HH:mm' }}</small>
+            @if (c.recompensa) {
+              <p class="texto-ouro"><i class="pi pi-gift"></i> {{ c.recompensa.nome }}</p>
+            }
+          </div>
+        } @else {
+          <p class="texto-suave">Nenhum chefe à vista. Finalize um treino para atrair o próximo.</p>
+        }
+      </section>
+    </div>
+
+    <div class="grade grade-2">
+      <section class="painel">
+        <h2>Conquistas</h2>
+        <div class="medalhas">
+          @for (conquista of conquistas(); track conquista.id) {
+            <div class="medalha" [class.bloqueada]="!conquista.obtidaEm"
+              [pTooltip]="conquista.regra + (conquista.obtidaEm ? ' · obtida em ' + (conquista.obtidaEm | date: 'dd/MM/yyyy') : '')">
+              <img [src]="conquista.imagem" [alt]="conquista.nome" />
+              <span>{{ conquista.nome }}</span>
+            </div>
+          }
+        </div>
+      </section>
+
+      <section class="painel">
+        <h2>Histórico de progressão</h2>
+        <ul class="eventos">
+          @for (evento of eventos(); track evento.id) {
+            <li>
+              <i [class]="rotulosEvento[evento.tipo].icone" [style.color]="rotulosEvento[evento.tipo].cor"></i>
+              <div>
+                <span>{{ evento.descricao }}</span>
+                <small class="texto-suave">{{ evento.ocorridoEm | date: 'dd/MM/yyyy HH:mm' }}</small>
+              </div>
+              @if (evento.experiencia > 0) {
+                <strong class="texto-brasa">+{{ evento.experiencia }} XP</strong>
+              }
+            </li>
+          } @empty {
+            <li class="texto-suave sem-eventos">Finalize o seu primeiro treino para começar a jornada.</li>
+          }
+        </ul>
+        <a routerLink="/sessoes" class="texto-suave">Ver todos os treinos →</a>
+      </section>
+    </div>
+  }
+</div>

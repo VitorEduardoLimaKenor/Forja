@@ -1,0 +1,16 @@
+.tela-login {
+  min-height: 100vh; display: grid; grid-template-columns: 1fr 460px;
+  background: var(--forja-carvao);
+}
+.arte {
+  background: url('/arte/login-fundo.svg') center / cover no-repeat, radial-gradient(circle at 30% 60%, #5a2306, var(--forja-carvao) 70%);
+  position: relative;
+}
+.arte::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 60%, var(--forja-carvao)); }
+.cartao { padding: 3rem 2.5rem; display: flex; flex-direction: column; justify-content: center; gap: 1rem; }
+.logo { width: 240px; }
+.slogan { color: var(--forja-texto-suave); margin: 0 0 1rem; }
+.rodape { color: var(--forja-texto-suave); }
+:host ::ng-deep .w-full, :host ::ng-deep .p-password { width: 100%; }
+:host ::ng-deep .p-password input { width: 100%; }
+@media (max-width: 900px) { .tela-login { grid-template-columns: 1fr; } .arte { display: none; } }

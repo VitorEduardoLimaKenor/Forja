@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 140" width="200" height="140" role="img" aria-label="Bigorna apagada com uma faísca">
+  <title>Forja em repouso</title>
+  <defs>
+    <radialGradient id="vazio-bg" cx="50%" cy="62%" r="48%">
+      <stop offset="0%" stop-color="#282320" stop-opacity="0.9"/>
+      <stop offset="70%" stop-color="#1E1A17" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#14110F" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="vazio-anvil-body" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4A4E54"/>
+      <stop offset="45%" stop-color="#33363B"/>
+      <stop offset="100%" stop-color="#22201E"/>
+    </linearGradient>
+    <linearGradient id="vazio-anvil-top" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#5E656E"/>
+      <stop offset="55%" stop-color="#9AA3AD" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#4F555D"/>
+    </linearGradient>
+    <radialGradient id="vazio-spark-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFD470" stop-opacity="0.95"/>
+      <stop offset="35%" stop-color="#F5B83D" stop-opacity="0.55"/>
+      <stop offset="70%" stop-color="#F26B1D" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#F26B1D" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="vazio-smoke" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#9AA3AD" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#9AA3AD" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Soft atmospheric backdrop -->
+  <ellipse cx="100" cy="84" rx="84" ry="48" fill="url(#vazio-bg)"/>
+
+  <!-- Subtle forge arch outline -->
+  <path d="M40 112 A60 60 0 0 1 160 112" fill="none" stroke="#9AA3AD" stroke-width="1" stroke-dasharray="3 5" stroke-opacity="0.22"/>
+
+  <!-- Ground shadow under anvil -->
+  <ellipse cx="102" cy="116" rx="54" ry="6.5" fill="#0B0908" fill-opacity="0.75"/>
+
+  <!-- Subtle dying smoke wisp rising from cold anvil -->
+  <path d="M97 65 C93 55 103 48 98 37 C94 29 101 22 99 16" fill="none" stroke="url(#vazio-smoke)" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M108 66 C112 58 106 52 111 43" fill="none" stroke="url(#vazio-smoke)" stroke-width="1.6" stroke-linecap="round"/>
+
+  <!-- Extinguished / cold steel anvil -->
+  <g>
+    <!-- Anvil base block -->
+    <rect x="67" y="108" width="70" height="7" rx="2" fill="#262321" stroke="#3D3835" stroke-width="1"/>
+
+    <!-- Anvil silhouette -->
+    <path d="M38 74 C49 70 61 69.5 72 69.5 L138 69.5 L151 75 L138 82.5 L125 84.5 C124 92 128 99 136 103 L139 108.5 L65 108.5 L68 103 C76 99 80 92 79 86.5 C63 85.5 48 82 38 74 Z" fill="url(#vazio-anvil-body)" stroke="#14110F" stroke-width="1.8" stroke-linejoin="round"/>
+
+    <!-- Cold metallic striking surface -->
+    <path d="M68 70.5 L137.5 70.5 L146 74.2 L72 74.2 Z" fill="url(#vazio-anvil-top)"/>
+
+    <!-- Subtle warm reflection on anvil face directly under the lone spark -->
+    <ellipse cx="102" cy="72.5" rx="14" ry="2.2" fill="#F26B1D" fill-opacity="0.32"/>
+
+    <!-- Waist recess shading -->
+    <path d="M84 86.5 C86.5 93 83.5 99 79 102.5 L125 102.5 C120.5 99 117.5 93 120 86.5 Z" fill="#14110F" fill-opacity="0.28"/>
+
+    <!-- Subtle highlight on anvil horn -->
+    <path d="M43 74.5 C51 72 60 71.5 67 71.5" fill="none" stroke="#9AA3AD" stroke-width="1.2" stroke-linecap="round" stroke-opacity="0.45"/>
+  </g>
+
+  <!-- Cold resting ash specks on the ground -->
+  <circle cx="56" cy="115" r="1.4" fill="#9AA3AD" fill-opacity="0.25"/>
+  <circle cx="148" cy="114" r="1.2" fill="#9AA3AD" fill-opacity="0.22"/>
+  <circle cx="155" cy="116" r="0.9" fill="#9AA3AD" fill-opacity="0.18"/>
+
+  <!-- The ONE lone glowing spark of potential -->
+  <g>
+    <circle cx="102" cy="52" r="22" fill="url(#vazio-spark-glow)"/>
+    <!-- Crisp 4-point forge spark -->
+    <path d="M102 41 L104.2 49.4 L112 52 L104.2 54.6 L102 63 L99.8 54.6 L92 52 L99.8 49.4 Z" fill="#F5B83D"/>
+    <path d="M102 45.5 L103.3 50.7 L108 52 L103.3 53.3 L102 58.5 L100.7 53.3 L96 52 L100.7 50.7 Z" fill="#FFF4D1"/>
+    <!-- Tiny trailing ember dot -->
+    <circle cx="109.5" cy="43.5" r="1.5" fill="#F26B1D" fill-opacity="0.9"/>
+  </g>
+</svg>

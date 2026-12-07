@@ -1,0 +1,26 @@
+<header class="barra">
+  <p-button icon="pi pi-bars" [text]="true" severity="secondary" (onClick)="alternarMenu()" ariaLabel="Abrir ou fechar o menu" />
+  <a routerLink="/painel" class="marca">
+    <img src="arte/logo.svg" alt="Forja" />
+  </a>
+  <span class="espaco"></span>
+  <div class="usuario">
+    <span class="nome">{{ auth.nomeUsuario() }}</span>
+    <span class="papel">{{ papel() }}</span>
+  </div>
+  <p-button icon="pi pi-sign-out" [text]="true" severity="secondary" pTooltip="Sair" tooltipPosition="bottom" (onClick)="sair()" ariaLabel="Sair" />
+</header>
+
+<div class="corpo" [class.menu-fechado]="!menuAberto()">
+  <nav class="menu" aria-label="Menu principal">
+    @for (item of menu(); track item.rota) {
+      <a [routerLink]="item.rota" routerLinkActive="ativo" (click)="fecharMenuNoCelular()">
+        <i [class]="item.icone"></i>
+        <span>{{ item.rotulo }}</span>
+      </a>
+    }
+  </nav>
+  <main class="conteudo">
+    <router-outlet />
+  </main>
+</div>

@@ -1,0 +1,46 @@
+:host { display: block; }
+.pagina > * + * { margin-top: 1rem; }
+.heroi { display: grid; grid-template-columns: 170px 1fr auto; gap: 1.5rem; align-items: center;
+  background: radial-gradient(circle at 10% 50%, rgba(242,107,29,0.22), transparent 55%), linear-gradient(180deg, var(--forja-carvao-2), var(--forja-carvao-3)); }
+.avatar { width: 170px; height: 170px; border-radius: 50%; object-fit: cover; border: 3px solid var(--forja-ouro); box-shadow: 0 0 30px rgba(242,107,29,0.35); }
+.heroi h1 { font-size: 2rem; margin-bottom: 0.25rem; }
+.nivel { font-size: 1.3rem; }
+.barra-xp { max-width: 520px; margin: 0.75rem 0; display: flex; flex-direction: column; gap: 0.3rem; }
+.selos { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.classe-nome { text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.8rem; font-weight: 600; }
+@media (max-width: 900px) { .heroi { grid-template-columns: 1fr; text-align: center; justify-items: center; } .selos { justify-content: center; } }
+
+.atributo { display: flex; gap: 0.9rem; align-items: center; }
+.atributo img { width: 44px; height: 44px; }
+.atributo > div { flex: 1; display: flex; flex-direction: column; gap: 0.2rem; }
+:host ::ng-deep .barra-fina { height: 6px; }
+:host ::ng-deep .barra-vida { height: 14px; }
+:host ::ng-deep .barra-vida .p-progressbar-value { background: linear-gradient(90deg, #b71c1c, #ef5350); }
+
+.missao { padding: 0.75rem 0; border-bottom: 1px solid var(--forja-borda); display: flex; flex-direction: column; gap: 0.4rem; }
+.missao p { margin: 0; }
+.espaco { flex: 1; }
+.objetivo { display: flex; justify-content: space-between; font-size: 0.9rem; }
+
+.chefe { display: grid; grid-template-columns: 180px 1fr; gap: 1rem; align-items: center; }
+.chefe img { width: 180px; height: 180px; object-fit: cover; border-radius: 12px; border: 1px solid var(--forja-borda); }
+.chefe > div { display: flex; flex-direction: column; gap: 0.4rem; }
+@media (max-width: 700px) { .chefe { grid-template-columns: 1fr; } }
+
+.medalhas { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 1rem; }
+.medalha { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.4rem; font-size: 0.85rem; }
+.medalha img { width: 72px; height: 72px; }
+.medalha.bloqueada { opacity: 0.55; }
+
+.eventos { list-style: none; padding: 0; margin: 0 0 0.75rem; display: flex; flex-direction: column; gap: 0.6rem; }
+.eventos li { display: grid; grid-template-columns: 24px 1fr auto; gap: 0.6rem; align-items: center; }
+.eventos li > div { display: flex; flex-direction: column; }
+
+.criacao .classes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+@media (max-width: 900px) { .criacao .classes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.classe { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; text-align: center; cursor: pointer;
+  padding: 1rem; border-radius: 14px; border: 2px solid var(--forja-borda); background: var(--forja-carvao); color: var(--forja-texto); font: inherit; }
+.classe img { width: 110px; height: 110px; border-radius: 50%; object-fit: cover; }
+.classe span { font-size: 0.8rem; color: var(--forja-texto-suave); }
+.classe.selecionada { border-color: var(--forja-brasa); box-shadow: 0 0 20px rgba(242,107,29,0.3); }
+.eventos li.sem-eventos { display: block; }

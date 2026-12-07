@@ -1,0 +1,74 @@
+/* Estilos globais da Forja. Cores do tema: carvão, brasa e ouro. */
+:root {
+  --forja-carvao: #14110f;
+  --forja-carvao-2: #1e1a17;
+  --forja-carvao-3: #26211e;
+  --forja-borda: #3a322c;
+  --forja-brasa: #f26b1d;
+  --forja-ouro: #f5b83d;
+  --forja-aco: #9aa3ad;
+  --forja-texto: #f3ede7;
+  --forja-texto-suave: #b9aea5;
+  --forja-sucesso: #6fcf73;
+  --forja-perigo: #ef5350;
+  --fonte-titulo: 'Cinzel', Georgia, serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--forja-carvao);
+  color: var(--forja-texto);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 15px;
+}
+
+h1, h2, h3 { font-family: var(--fonte-titulo); letter-spacing: 0.02em; margin: 0 0 0.75rem; }
+h1 { font-size: 1.7rem; }
+h2 { font-size: 1.25rem; }
+h3 { font-size: 1.05rem; }
+a { color: var(--forja-ouro); }
+
+/* Blocos reutilizáveis */
+.pagina { padding: 1.5rem; max-width: 1280px; margin: 0 auto; }
+.cabecalho-pagina { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
+.cabecalho-pagina p { margin: 0.25rem 0 0; color: var(--forja-texto-suave); }
+
+.painel {
+  background: linear-gradient(180deg, var(--forja-carvao-2), var(--forja-carvao-3));
+  border: 1px solid var(--forja-borda);
+  border-radius: 14px;
+  padding: 1.25rem;
+}
+
+.grade { display: grid; gap: 1rem; }
+.grade-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grade-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grade-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 900px) { .grade-2, .grade-3, .grade-4 { grid-template-columns: 1fr; } }
+
+.formulario { display: grid; gap: 1rem; grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.campo { display: flex; flex-direction: column; gap: 0.35rem; grid-column: span 12; }
+.campo label { font-size: 0.85rem; color: var(--forja-texto-suave); font-weight: 500; }
+.campo .erro { color: var(--forja-perigo); font-size: 0.8rem; }
+.col-3 { grid-column: span 3; } .col-4 { grid-column: span 4; } .col-6 { grid-column: span 6; } .col-8 { grid-column: span 8; } .col-2 { grid-column: span 2; }
+@media (max-width: 700px) { .col-2, .col-3, .col-4, .col-6, .col-8 { grid-column: span 12; } }
+.acoes { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
+.acoes-fim { justify-content: flex-end; }
+
+.texto-suave { color: var(--forja-texto-suave); }
+.texto-ouro { color: var(--forja-ouro); }
+.texto-brasa { color: var(--forja-brasa); }
+.numero { font-variant-numeric: tabular-nums; }
+
+.vazio { text-align: center; padding: 2rem 1rem; color: var(--forja-texto-suave); }
+.vazio img { width: 160px; opacity: 0.9; display: block; margin: 0 auto 0.75rem; }
+
+.p-inputtext, .p-select, .p-inputnumber, .p-datepicker, .p-multiselect, .p-textarea { width: 100%; }
+.p-datatable .p-datatable-tbody > tr > td { vertical-align: middle; }
+.p-datatable td.vazio { text-align: center; }
+.p-datatable .acoes { flex-wrap: nowrap; }
+.campo.acoes { flex-direction: row; }
+.p-paginator .p-select { width: auto; }

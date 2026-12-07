@@ -1,0 +1,16 @@
+:host { display: block; }
+.pagina > * + * { margin-top: 1rem; }
+.volume { font-family: var(--fonte-titulo); font-size: 1.4rem; color: var(--forja-ouro); }
+.grade-com-plano { grid-template-columns: 1fr 320px; }
+@media (max-width: 1000px) { .grade-com-plano { grid-template-columns: 1fr; } }
+.plano { display: flex; flex-direction: column; gap: 0.5rem; }
+.item-plano { display: flex; flex-direction: column; align-items: flex-start; gap: 0.2rem; padding: 0.6rem 0.75rem; border-radius: 10px;
+  border: 1px solid var(--forja-borda); background: var(--forja-carvao); color: var(--forja-texto); cursor: pointer; font: inherit; text-align: left; }
+.item-plano:hover { border-color: var(--forja-brasa); }
+.item-plano span { color: var(--forja-texto-suave); font-size: 0.85rem; }
+tr.aquecimento td { color: var(--forja-texto-suave); font-style: italic; }
+.lista-recompensas { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.5rem; }
+.lista-recompensas li { display: grid; grid-template-columns: 24px 1fr auto; gap: 0.5rem; align-items: center; }
+.xp-total { font-family: var(--fonte-titulo); font-size: 3rem; text-align: center; margin: 0 0 1rem; color: var(--forja-brasa); text-shadow: 0 0 24px rgba(242,107,29,0.5); }
+.xp-total small { font-size: 1.2rem; color: var(--forja-ouro); }
+.dialogo-recompensas h3 { margin-top: 1.25rem; }

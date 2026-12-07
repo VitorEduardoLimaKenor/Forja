@@ -1,0 +1,191 @@
+<div class="pagina">
+  @if (!id()) {
+    <div class="cabecalho-pagina">
+      <div>
+        <h1>Novo treino</h1>
+        <p>Escolha um plano (opcional) e comece a registrar as séries.</p>
+      </div>
+    </div>
+    <form class="painel formulario" [formGroup]="formInicio" (ngSubmit)="iniciar()">
+      <div class="campo col-6">
+        <label for="plano">Plano de treino</label>
+        <p-select inputId="plano" formControlName="planoTreinoId" [options]="listaPlanos()" optionLabel="nome" optionValue="id"
+          [showClear]="true" placeholder="Treino livre" />
+      </div>
+      <div class="campo">
+        <label for="obs">Observações</label>
+        <textarea pTextarea id="obs" formControlName="observacoes" rows="3" placeholder="Ex.: treino de pernas, dormi mal"></textarea>
+      </div>
+      <div class="campo acoes acoes-fim">
+        <p-button label="Voltar" severity="secondary" routerLink="/sessoes" />
+        <p-button type="submit" label="Começar treino" icon="pi pi-bolt" [loading]="salvando()" />
+      </div>
+    </form>
+  } @else if (sessao(); as s) {
+    <div class="cabecalho-pagina">
+      <div>
+        <h1>Treino de {{ s.dataTreino | date: 'dd/MM/yyyy' }}</h1>
+        <p>
+          {{ s.usuario.nome }} · {{ s.planoTreino?.nome ?? 'Treino livre' }} · iniciado às {{ s.iniciadaEm | date: 'HH:mm' }}
+          @if (s.observacoes) { · <em>{{ s.observacoes }}</em> }
+        </p>
+      </div>
+      <div class="acoes">
+        <p-tag [value]="status[s.status].rotulo" [severity]="status[s.status].severidade" />
+        <span class="volume numero">{{ volume() | number: '1.0-2' }} kg</span>
+      </div>
+    </div>
+
+    @if (emAndamento() && podeRegistrar()) {
+      <div class="grade" [class.grade-com-plano]="planoDaSessao()">
+        <form class="painel formulario" [formGroup]="formSerie" (ngSubmit)="salvarSerie()">
+          <h2 class="campo">{{ serieEmEdicao() ? 'Corrigir série ' + serieEmEdicao()!.ordem : 'Registrar série' }}</h2>
+          <div class="campo col-6">
+            <label for="exercicio">Exercício</label>
+            <p-select inputId="exercicio" formControlName="exercicioId" [options]="exercicios()" optionLabel="nome" optionValue="id"
+              [filter]="true" filterBy="nome" placeholder="Escolha o exercício" />
+            @if (formSerie.controls.exercicioId.touched && formSerie.controls.exercicioId.invalid) {
+              <small class="erro">Escolha o exercício.</small>
+            }
+          </div>
+          <div class="campo col-6">
+            <label>Tipo</label>
+            <p-selectbutton formControlName="tipo" [options]="tiposSerie" [allowEmpty]="false" />
+          </div>
+          <div class="campo col-3">
+            <label for="reps">Repetições</label>
+            <p-inputnumber inputId="reps" formControlName="repeticoes" [min]="1" [max]="100" [showButtons]="true" />
+          </div>
+          <div class="campo col-3">
+            <label for="carga">Carga (kg)</label>
+            <p-inputnumber inputId="carga" formControlName="cargaKg" [min]="0" [max]="1000" [minFractionDigits]="0" [maxFractionDigits]="2" suffix=" kg" />
+            @if (formSerie.controls.cargaKg.touched && formSerie.controls.cargaKg.invalid) {
+              <small class="erro">Informe a carga (0 a 1000).</small>
+            }
+          </div>
+          <div class="campo col-3">
+            <label for="rpe">RPE (1 a 10)</label>
+            <p-inputnumber inputId="rpe" formControlName="rpe" [min]="1" [max]="10" [maxFractionDigits]="1" />
+          </div>
+          <div class="campo col-3">
+            <label for="rir">RIR (0 a 10)</label>
+            <p-inputnumber inputId="rir" formControlName="rir" [min]="0" [max]="10" />
+          </div>
+          <div class="campo acoes acoes-fim">
+            @if (serieEmEdicao()) {
+              <p-button label="Cancelar edição" severity="secondary" (onClick)="cancelarEdicao()" />
+            }
+            <p-button type="submit" [label]="serieEmEdicao() ? 'Salvar correção' : 'Adicionar série'" icon="pi pi-check" [loading]="salvando()" />
+          </div>
+        </form>
+
+        @if (planoDaSessao(); as plano) {
+          <aside class="painel plano">
+            <h2>{{ plano.nome }}</h2>
+            <p class="texto-suave">Clique em um exercício para preencher a série.</p>
+            @for (item of plano.itens; track item.id) {
+              <button type="button" class="item-plano" (click)="usarItemDoPlano(item.exercicio?.id, item.repeticoesAlvo)">
+                <strong>{{ item.exercicio?.nome }}</strong>
+                <span>{{ item.seriesAlvo }} × {{ item.repeticoesAlvo }} @if (item.descansoSegundos) { · {{ item.descansoSegundos }}s }</span>
+              </button>
+            }
+          </aside>
+        }
+      </div>
+    }
+
+    <p-table class="painel tabela" [value]="s.series">
+      <ng-template #header>
+        <tr>
+          <th>#</th>
+          <th>Exercício</th>
+          <th>Tipo</th>
+          <th class="numero">Reps</th>
+          <th class="numero">Carga</th>
+          <th class="numero">RPE / RIR</th>
+          <th class="numero">Volume</th>
+          <th class="numero">1RM estimado</th>
+          @if (emAndamento() && podeRegistrar()) {
+            <th style="width: 7rem"></th>
+          }
+        </tr>
+      </ng-template>
+      <ng-template #body let-serie>
+        <tr [class.aquecimento]="serie.tipo === 'AQUECIMENTO'">
+          <td>{{ serie.ordem }}</td>
+          <td>{{ serie.exercicio.nome }}</td>
+          <td>{{ serie.tipo === 'TRABALHO' ? 'Trabalho' : 'Aquecimento' }}</td>
+          <td class="numero">{{ serie.repeticoes }}</td>
+          <td class="numero">{{ serie.cargaKg | number: '1.0-2' }} kg</td>
+          <td class="numero">{{ serie.rpe ?? '-' }} / {{ serie.rir ?? '-' }}</td>
+          <td class="numero">{{ serie.volumeKg | number: '1.0-2' }}</td>
+          <td class="numero">{{ serie.umRmEstimadoKg | number: '1.0-2' }}</td>
+          @if (emAndamento() && podeRegistrar()) {
+            <td>
+              <div class="acoes">
+                <p-button icon="pi pi-pencil" [rounded]="true" [text]="true" pTooltip="Corrigir" (onClick)="editarSerie(serie)" />
+                <p-button icon="pi pi-trash" [rounded]="true" [text]="true" severity="danger" pTooltip="Remover" (onClick)="removerSerie(serie)" />
+              </div>
+            </td>
+          }
+        </tr>
+      </ng-template>
+      <ng-template #emptymessage>
+        <tr><td colspan="9" class="vazio"><img [src]="arteVazio" alt="" />Nenhuma série registrada ainda.</td></tr>
+      </ng-template>
+    </p-table>
+
+    @if (s.status === 'FINALIZADA' && recompensas().length) {
+      <section class="painel recompensas-finalizada">
+        <h2>Recompensas deste treino <span class="texto-brasa">+{{ experienciaGanha() }} XP</span></h2>
+        <ul class="lista-recompensas">
+          @for (evento of recompensas(); track evento.id) {
+            <li>
+              <i [class]="rotulosEvento[evento.tipo].icone" [style.color]="rotulosEvento[evento.tipo].cor"></i>
+              <span>{{ evento.descricao }}</span>
+              @if (evento.experiencia) { <strong class="texto-brasa">+{{ evento.experiencia }} XP</strong> }
+            </li>
+          }
+        </ul>
+      </section>
+    }
+
+    <div class="acoes acoes-fim">
+      <p-button label="Voltar" severity="secondary" routerLink="/sessoes" />
+      @if (podeRegistrar() && s.status !== 'FINALIZADA') {
+        <p-button label="Excluir" icon="pi pi-trash" severity="danger" [outlined]="true" (onClick)="excluir()" />
+      }
+      @if (emAndamento() && podeRegistrar()) {
+        <p-button label="Cancelar treino" icon="pi pi-times" severity="secondary" (onClick)="cancelarSessao()" />
+        <p-button label="Finalizar treino" icon="pi pi-flag" [disabled]="seriesTrabalho() === 0" (onClick)="finalizar()" />
+      }
+    </div>
+  }
+</div>
+
+<p-dialog header="Treino finalizado!" [visible]="dialogoRecompensas()" (visibleChange)="dialogoRecompensas.set($event)" [modal]="true"
+  [style]="{ width: '34rem' }" [dismissableMask]="true">
+  <div class="dialogo-recompensas">
+    <p class="xp-total">+{{ experienciaGanha() }} <small>XP</small></p>
+    <ul class="lista-recompensas">
+      @for (evento of recompensas(); track evento.id) {
+        <li>
+          <i [class]="rotulosEvento[evento.tipo].icone" [style.color]="rotulosEvento[evento.tipo].cor"></i>
+          <span>{{ evento.descricao }}</span>
+          @if (evento.experiencia) { <strong class="texto-brasa">+{{ evento.experiencia }}</strong> }
+        </li>
+      }
+    </ul>
+    @if (novosRecordes().length) {
+      <h3>Recordes pessoais</h3>
+      <ul class="lista-recompensas">
+        @for (recorde of novosRecordes(); track recorde.id + recorde.tipo) {
+          <li><i class="pi pi-trophy texto-ouro"></i><span>{{ recorde.exercicio.nome }}: {{ tiposRecorde[recorde.tipo] }}</span><strong>{{ recorde.valor | number: '1.0-2' }} kg</strong></li>
+        }
+      </ul>
+    }
+  </div>
+  <ng-template #footer>
+    <p-button label="Ver minha forja" icon="pi pi-home" routerLink="/painel" />
+  </ng-template>
+</p-dialog>

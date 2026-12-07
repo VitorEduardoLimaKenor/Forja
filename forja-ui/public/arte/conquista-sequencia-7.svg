@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-label="Conquista: Sequência de 7 Dias">
+  <title>Sequência de 7 Dias</title>
+  <defs>
+    <linearGradient id="c4-rim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFD875"/>
+      <stop offset="45%" stop-color="#F5B83D"/>
+      <stop offset="85%" stop-color="#C96412"/>
+      <stop offset="100%" stop-color="#8A3D09"/>
+    </linearGradient>
+    <linearGradient id="c4-steel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#CFD6DE"/>
+      <stop offset="50%" stop-color="#9AA3AD"/>
+      <stop offset="100%" stop-color="#565E67"/>
+    </linearGradient>
+    <linearGradient id="c4-ember" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F5B83D"/>
+      <stop offset="55%" stop-color="#F26B1D"/>
+      <stop offset="100%" stop-color="#B03308"/>
+    </linearGradient>
+    <radialGradient id="c4-well" cx="50%" cy="48%" r="55%">
+      <stop offset="0%" stop-color="#2E241E"/>
+      <stop offset="100%" stop-color="#14110F"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Top medal mount ring -->
+  <circle cx="48" cy="11" r="6" fill="none" stroke="url(#c4-steel)" stroke-width="3"/>
+  <rect x="42" y="13" width="12" height="5" rx="1.8" fill="url(#c4-rim)" stroke="#14110F" stroke-width="1.2"/>
+
+  <!-- Outer forged metallic shield-medal -->
+  <path d="M48 16 L77 27 L83 53 C81 70 67 81.5 48 89 C29 81.5 15 70 13 53 L19 27 Z" fill="url(#c4-rim)" stroke="#14110F" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Mid steel bevel frame -->
+  <path d="M48 20.5 L73 30 L78.2 52.5 C76.5 67 64.2 77.2 48 83.8 C31.8 77.2 19.5 67 17.8 52.5 L23 30 Z" fill="url(#c4-steel)" stroke="#14110F" stroke-width="1.4" stroke-linejoin="round"/>
+  <!-- Recessed dark charcoal well -->
+  <path d="M48 24.5 L69.5 32.8 L74 52 C72.6 64.5 62 73.5 48 79.3 C34 73.5 23.4 64.5 22 52 L26.5 32.8 Z" fill="url(#c4-well)" stroke="#F5B83D" stroke-width="1.2" stroke-opacity="0.7" stroke-linejoin="round"/>
+
+  <!-- Corner forged rivets -->
+  <circle cx="21.5" cy="29.5" r="1.6" fill="#F3EDE7"/>
+  <circle cx="74.5" cy="29.5" r="1.6" fill="#F3EDE7"/>
+  <circle cx="48" cy="86" r="1.6" fill="#F3EDE7"/>
+
+  <!-- Unbroken Chain of Exactly 7 Interlocking Forged Links forming a circular streak -->
+  <g fill="none" stroke-linecap="round">
+    <!-- Link 1 (top) -->
+    <g transform="translate(48 36) rotate(0)">
+      <rect x="-7" y="-3.5" width="14" height="7" rx="3.5" stroke="#14110F" stroke-width="5.2"/>
+      <rect x="-7" y="-3.5" width="14" height="7" rx="3.5" stroke="#F5B83D" stroke-width="3"/>
+    </g>
+    <!-- Link 2 (top-right) -->
+    <g transform="translate(60.5 42) rotate(51)">
+      <rect x="-7" y="-3.5" width="14" height="7" rx="3.5" stroke="#14110F" stroke-width="5.2"/>
+      <rect x="-7" y="-3.5" width="14" height="7" rx="3.5" stroke="#F26B1D" stroke-width="3"/>
+    </g>
+    <!-- Link 3 (bottom-right) -->
+    <g transform="translate(63.5 55.5) rotate(103)">
+      <rect x="-7" y="-3.5" width="14" height="7" rx="3.5" stroke="#14110F" stroke-width="5.2"/>
+      <rect x="-7" y="-3.5" width="14" height="7" rx="3.5" stroke="#9AA3AD" stroke-width="3"/>
+    </g>
+    <!-- Link 4 (lower-right) -->
+    <g transform="translate(55 66.5) rotate(154)">
+      <rect x="-7" y="-3.5" width="14" height="7" rx="3.5" stroke="#14110F" stroke-width="5.2"/>
+      <rect x="-7" y="-3.5" width="14" height="7" rx="3.5" stroke="#F26B1D" stroke-width="3"/>
+    </g>
+    <!-- Link 5 (lower-left) -->
+    <g transform="translate(41 66.5) rotate(206)">
+      <rect x="-7" y="-3.5" width="14" height="7" rx="3.5" stroke="#14110F" stroke-width="5.2"/>
+      <rect x="-7" y="-3.5" width="14" height="7" rx="3.5" stroke="#9AA3AD" stroke-width="3"/>
+    </g>
+    <!-- Link 6 (bottom-left) -->
+    <g transform="translate(32.5 55.5) rotate(257)">
+      <rect x="-7" y="-3.5" width="14" height="7" rx="3.5" stroke="#14110F" stroke-width="5.2"/>
+      <rect x="-7" y="-3.5" width="14" height="7" rx="3.5" stroke="#F26B1D" stroke-width="3"/>
+    </g>
+    <!-- Link 7 (top-left) -->
+    <g transform="translate(35.5 42) rotate(309)">
+      <rect x="-7" y="-3.5" width="14" height="7" rx="3.5" stroke="#14110F" stroke-width="5.2"/>
+      <rect x="-7" y="-3.5" width="14" height="7" rx="3.5" stroke="#9AA3AD" stroke-width="3"/>
+    </g>
+  </g>
+
+  <!-- Central streak flame spark inside the 7-link ring -->
+  <path d="M48 43.5 C48 43.5 53 48.2 53 52.8 C53 56.2 50.8 58.8 48 58.8 C45.2 58.8 43 56.2 43 52.8 C43 49.5 45.8 46 48 43.5 Z" fill="url(#c4-ember)"/>
+  <path d="M48 48.8 C48 48.8 50.4 51.4 50.4 54 C50.4 55.8 49.3 57.2 48 57.2 C46.7 57.2 45.6 55.8 45.6 54 C45.6 52 47 50 48 48.8 Z" fill="#FFF2C6"/>
+</svg>
