@@ -26,7 +26,15 @@ Projeto final da disciplina Tecnologia em Desenvolvimento de Sistemas (UTFPR, Ca
 
 ## Instruções para executar o projeto
 
-Pré-requisitos: JDK 21, Node.js 22 ou 24 com npm, MySQL 8 (ou Docker) e Postman.
+**Opção 1: tudo no Docker (MySQL, API e frontend).** Requer apenas o Docker. Na raiz do repositório:
+
+```bash
+docker compose up -d --build
+```
+
+Acesse o sistema em http://localhost:4200 e o Swagger em http://localhost:8080/swagger-ui.html. Para parar: `docker compose down` (acrescente `-v` para apagar os dados e recomeçar do zero).
+
+**Opção 2: rodando cada projeto.** Pré-requisitos: JDK 21, Node.js 22 ou 24 com npm, MySQL 8 (ou Docker) e Postman.
 
 1. Configure o banco de dados conforme a seção seguinte.
 2. Inicie a API (porta 8080):
@@ -65,7 +73,7 @@ DB_USERNAME=seu_usuario DB_PASSWORD=sua_senha ./mvnw spring-boot:run
 
 Também é possível alterar a URL completa com `DB_URL` ou editar `forja-api/src/main/resources/application.yml`.
 
-**Opção B: Docker.** Sobe um MySQL 8.4 já com o banco `forja` e as credenciais padrão:
+**Opção B: Docker.** Sobe um MySQL 8.4 já com o banco `forja` e as credenciais padrão (o `docker compose` da raiz já inclui este banco):
 
 ```bash
 cd forja-api

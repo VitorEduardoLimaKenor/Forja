@@ -1,0 +1,45 @@
+# Sobe o sistema completo: MySQL, API (porta 8080) e frontend (porta 4200).
+# Uso: docker compose up -d --build   |   acesse http://localhost:4200
+name: forja
+
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: forja-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: forja
+    ports:
+      - "3306:3306"
+    volumes:
+      - forja-dados:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-proot"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  api:
+    build: ./forja-api
+    container_name: forja-api
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:mysql://mysql:3306/forja?createDatabaseIfNotExist=true&connectionTimeZone=UTC
+      DB_USERNAME: root
+      DB_PASSWORD: root
+      CORS_ORIGENS: http://localhost:4200
+    ports:
+      - "8080:8080"
+
+  ui:
+    build: ./forja-ui
+    container_name: forja-ui
+    depends_on:
+      - api
+    ports:
+      - "4200:80"
+
+volumes:
+  forja-dados:
