@@ -15,14 +15,16 @@ Projeto final da disciplina Tecnologia em Desenvolvimento de Sistemas (UTFPR, Ca
 
 ## Tecnologias utilizadas
 
-| Camada | Tecnologias |
-|---|---|
-| Back-end | Java 21, Spring Boot 4.1 (Web MVC, Data JPA, Validation, Security), Hibernate 7, Jackson 3 |
-| Segurança | Spring Security 7, OAuth 2 (password flow), JWT (HS256), BCrypt, CORS |
-| Banco de dados | MySQL 8.4, Flyway (migrações V1 a V9) |
-| Documentação da API | springdoc-openapi (Swagger UI) |
-| Front-end | Angular 21, PrimeNG 21, PrimeIcons, TypeScript, SCSS |
-| Testes | JUnit 5, MockMvc, Testcontainers, Postman/Newman |
+
+| Camada              | Tecnologias                                                                                |
+| ------------------- | ------------------------------------------------------------------------------------------ |
+| Back-end            | Java 21, Spring Boot 4.1 (Web MVC, Data JPA, Validation, Security), Hibernate 7, Jackson 3 |
+| Segurança           | Spring Security 7, OAuth 2 (password flow), JWT (HS256), BCrypt, CORS                      |
+| Banco de dados      | MySQL 8.4, Flyway (migrações V1 a V9)                                                      |
+| Documentação da API | springdoc-openapi (Swagger UI)                                                             |
+| Front-end           | Angular 21, PrimeNG 21, PrimeIcons, TypeScript, SCSS                                       |
+| Testes              | JUnit 5, MockMvc, Testcontainers, Postman/Newman                                           |
+
 
 ## Instruções para executar o projeto
 
@@ -32,32 +34,28 @@ Projeto final da disciplina Tecnologia em Desenvolvimento de Sistemas (UTFPR, Ca
 docker compose up -d --build
 ```
 
-Acesse o sistema em http://localhost:4200 e o Swagger em http://localhost:8080/swagger-ui.html. Para parar: `docker compose down` (acrescente `-v` para apagar os dados e recomeçar do zero).
+Acesse o sistema em [http://localhost:4200](http://localhost:4200) e o Swagger em [http://localhost:8080/swagger-ui.html](http://localhost:8080/swagger-ui.html). Para parar: `docker compose down` (acrescente `-v` para apagar os dados e recomeçar do zero).
 
 **Opção 2: rodando cada projeto.** Pré-requisitos: JDK 21, Node.js 22 ou 24 com npm, MySQL 8 (ou Docker) e Postman.
 
 1. Configure o banco de dados conforme a seção seguinte.
 2. Inicie a API (porta 8080):
-
    ```bash
-   cd forja-api
-   ./mvnw spring-boot:run        # Linux/macOS
-   mvnw.cmd spring-boot:run      # Windows
+    cd forja-api
+    ./mvnw spring-boot:run        # Linux/macOS
+    mvnw.cmd spring-boot:run      # Windows
    ```
 
-   No Spring Tool Suite: **File > Import > Maven > Existing Maven Projects**, selecione a pasta `forja-api` e execute `ForjaApplication` com **Run As > Spring Boot App**.
-
+    No Spring Tool Suite: **File > Import > Maven > Existing Maven Projects**, selecione a pasta `forja-api` e execute `ForjaApplication` com **Run As > Spring Boot App**.
 3. Inicie o frontend (porta 4200):
-
    ```bash
-   cd forja-ui
-   npm install
-   npm start
+    cd forja-ui
+    npm install
+    npm start
    ```
-
 4. Acesse:
-   - Sistema: http://localhost:4200
-   - Swagger UI: http://localhost:8080/swagger-ui.html
+   - Sistema: [http://localhost:4200](http://localhost:4200)
+   - Swagger UI: [http://localhost:8080/swagger-ui.html](http://localhost:8080/swagger-ui.html)
 5. Testes dos endpoints: importe `postman/Forja.postman_collection.json` no Postman e use **Run collection** com a API rodando (ou `npx newman run postman/Forja.postman_collection.json`).
 6. Testes automatizados da API (exigem Docker): `cd forja-api && ./mvnw test`.
 
@@ -84,11 +82,13 @@ docker compose up -d
 
 Criados pela migração V7 (e-mails ajustados na V9):
 
-| Papel | E-mail | Senha |
-|---|---|---|
-| Administrador | admin@forja.dev | admin123 |
-| Treinador | treinador@forja.dev | treinador123 |
-| Jogador | jogador@forja.dev | jogador123 |
+
+| Papel         | E-mail                                            | Senha        |
+| ------------- | ------------------------------------------------- | ------------ |
+| Administrador | [admin@forja.dev](mailto:admin@forja.dev)         | admin123     |
+| Treinador     | [treinador@forja.dev](mailto:treinador@forja.dev) | treinador123 |
+| Jogador       | [jogador@forja.dev](mailto:jogador@forja.dev)     | jogador123   |
+
 
 Novos jogadores podem criar a própria conta na tela de cadastro do sistema.
 
